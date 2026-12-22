@@ -5,10 +5,14 @@ name: TestFlight
 # uses the App Store Connect API key (Admin) to create the cloud-managed
 # distribution certificate and the App Store profile itself.
 #
-# Runs by hand: Actions → TestFlight → Run workflow (main, or any branch).
+# Runs by hand, in one of two ways:
+# - push a tag: git tag testflight-1 && git push origin testflight-1 (works from any branch)
+# - Actions → TestFlight → Run workflow, once this file is on main (GitHub's rule)
 # Secrets: APPLE_TEAM_ID, ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (the .p8 file's text).
 on:
   workflow_dispatch:
+  push:
+    tags: ['testflight-*']
 
 concurrency:
   group: testflight-${{ github.ref }}
