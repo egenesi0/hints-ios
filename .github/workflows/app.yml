@@ -15,8 +15,9 @@ concurrency:
 jobs:
   build:
     name: Simulator build + screenshots
-    runs-on: macos-latest
-    timeout-minutes: 45
+    # The Intel image has the same Xcode as macos-latest, whose Apple silicon queue can drop jobs.
+    runs-on: macos-26-intel
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
 
@@ -34,9 +35,12 @@ jobs:
           -destination 'generic/platform=iOS Simulator'
           -derivedDataPath build
           CODE_SIGNING_ALLOWED=NO
+          ARCHS="$(uname -m)"
           build
 
       - name: Screenshots
+        env:
+          SHOT_WAIT: 8 # seconds: Intel simulators are slow
         run: scripts/screenshots.sh build/Build/Products/Debug-iphonesimulator/Hints.app screenshots
 
       - uses: actions/upload-artifact@v4

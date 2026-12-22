@@ -56,7 +56,7 @@ shoot() {
       xcrun simctl terminate "$udid" "$bundle_id" 2>/dev/null || true
       # shellcheck disable=SC2086
       xcrun simctl launch "$udid" "$bundle_id" $args >/dev/null
-      sleep 4
+      sleep "${SHOT_WAIT:-4}"
       xcrun simctl io "$udid" screenshot "$out/$label-$appearance-$name.png" >/dev/null
       echo "$out/$label-$appearance-$name.png"
     done
