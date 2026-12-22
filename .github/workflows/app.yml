@@ -24,9 +24,7 @@ jobs:
       - run: xcodebuild -version
 
       - name: Generate the Xcode project
-        run: |
-          brew install xcodegen
-          cd App && xcodegen
+        run: scripts/xcodegen.sh
 
       - name: Build for the iOS Simulator
         run: >

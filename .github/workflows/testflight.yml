@@ -45,9 +45,7 @@ jobs:
       - run: xcodebuild -version
 
       - name: Generate the Xcode project
-        run: |
-          brew install xcodegen
-          cd App && xcodegen
+        run: scripts/xcodegen.sh
 
       - name: Write the App Store Connect API key
         env:
