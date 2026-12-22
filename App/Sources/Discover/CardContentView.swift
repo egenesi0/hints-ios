@@ -26,9 +26,9 @@ struct CardContentView: View {
     }
 
     private var stack: some View {
-        VStack(spacing: 14) {
+        VStack(spacing: 12) {
             MysteryCoverView(card: card, isRevealed: isRevealed, player: app.player, onReveal: onReveal)
-                .frame(minHeight: 112, idealHeight: 212, maxHeight: 212)
+                .frame(minHeight: isRevealed ? 80 : 112, idealHeight: 212, maxHeight: 212)
             if isRevealed {
                 RevealedDetails(card: card, clues: cluesShown).transition(.opacity)
             } else {

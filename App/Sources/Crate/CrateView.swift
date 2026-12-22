@@ -64,7 +64,8 @@ struct CrateView: View {
                 VStack(alignment: .leading, spacing: 14) {
                     Text(hasSaved ? "\(app.store.crate.count) liked · saved to “hints” in Apple Music" : "\(app.store.crate.count) liked")
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        // Not `.secondary`: a list header is secondary already, and twice is too faint.
+                        .foregroundStyle(Color(.secondaryLabel))
                         .padding(.horizontal, 4)
                     filterRow
                 }

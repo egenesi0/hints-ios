@@ -52,7 +52,7 @@ struct DiscoverStageView: View {
             }
         } label: {
             HStack(spacing: 5) {
-                Text(subtitle)
+                Text(subtitle).multilineTextAlignment(.leading)
                 Image(systemName: "chevron.down").font(.caption2.weight(.semibold))
             }
             .foregroundStyle(.secondary)
@@ -84,7 +84,7 @@ struct DiscoverStageView: View {
     // MARK: Card
 
     private func stage(_ card: SongCard) -> some View {
-        VStack(spacing: 24) {
+        VStack(spacing: 20) {
             ZStack(alignment: .top) {
                 if model.queue.count > 1 {
                     RoundedRectangle(cornerRadius: 34, style: .continuous)
@@ -136,7 +136,7 @@ struct DiscoverStageView: View {
             HumMessage(mood: .sleeping, title: "You're all caught up", message: "Hum has run out of songs for today. Wake her up with a different mood.") {
                 Button { showsMoods = true } label: { PrimaryLabel(title: "Pick a Mood") }.primaryButton()
                 Button { showsGems = true } label: {
-                    Text("Dig for Hidden Gems").font(.headline).frame(maxWidth: .infinity, minHeight: 34)
+                    Text("Dig for Hidden Gems").font(.headline).frame(maxWidth: .infinity, minHeight: 24)
                 }
                 .secondaryButton()
                 .controlSize(.large)

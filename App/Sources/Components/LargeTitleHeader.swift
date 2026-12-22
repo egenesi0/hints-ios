@@ -14,6 +14,8 @@ struct LargeTitleHeader<Subtitle: View>: View {
             subtitle
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
+                // These screens don't scroll, so a huge subtitle would push the song away.
+                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }

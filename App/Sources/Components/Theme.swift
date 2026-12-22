@@ -78,6 +78,6 @@ struct PrimaryLabel: View {
         }
         .font(.headline)
         .foregroundStyle(Color.accentInk)
-        .frame(maxWidth: .infinity, minHeight: 34)
+        .frame(maxWidth: .infinity, minHeight: 24)
     }
 }

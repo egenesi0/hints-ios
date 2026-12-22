@@ -4,12 +4,14 @@ import SwiftUI
 struct ClueListView: View {
     let clues: [String]
     let shown: Int
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            HStack {
+            let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading)) : AnyLayout(HStackLayout())
+            layout {
                 Text("Clues").fontWeight(.semibold)
-                Spacer()
+                if !typeSize.isAccessibilitySize { Spacer() }
                 Text(shown < clues.count ? "\(shown) of \(clues.count) · tap the card for more" : "\(shown) of \(clues.count)")
             }
             .font(.footnote)

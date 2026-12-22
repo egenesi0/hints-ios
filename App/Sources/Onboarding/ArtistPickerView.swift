@@ -38,7 +38,8 @@ struct ArtistPickerView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                HStack(alignment: .center, spacing: 14) {
+                let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading)) : AnyLayout(HStackLayout(spacing: 14))
+                layout {
                     HumView(mood: hum.mood, size: typeSize.isAccessibilitySize ? 70 : 104)
                     Text(comment)
                         .frame(maxWidth: .infinity, alignment: .leading)

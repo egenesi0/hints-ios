@@ -42,15 +42,21 @@ struct DailyView: View {
     }
 
     private var subtitle: some View {
-        HStack(spacing: 6) {
-            Text(Date.now, format: .dateTime.weekday(.wide).day().month(.wide))
-            if app.store.streak > 0, model.phase != .done {
-                Text(verbatim: "·")
-                Label("\(app.store.streak)-day streak", systemImage: "flame.fill")
-                    .labelStyle(TightLabelStyle())
-                    .fontWeight(.semibold)
-                    .foregroundStyle(.orange)
-            }
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 6) { dateAndStreak(separator: true) }
+            VStack(alignment: .leading) { dateAndStreak(separator: false) }
+        }
+    }
+
+    @ViewBuilder
+    private func dateAndStreak(separator: Bool) -> some View {
+        Text(Date.now, format: .dateTime.weekday(.wide).day().month(.wide))
+        if app.store.streak > 0, model.phase != .done {
+            if separator { Text(verbatim: "·") }
+            Label("\(app.store.streak)-day streak", systemImage: "flame.fill")
+                .labelStyle(TightLabelStyle())
+                .fontWeight(.semibold)
+                .foregroundStyle(.orange)
         }
     }
 
@@ -88,6 +94,8 @@ struct DailyProgress: View {
             }
             Text("\(min(model.index + 1, total)) of \(total)")
                 .font(.footnote).foregroundStyle(.secondary).padding(.leading, 6)
+                .fixedSize()
+                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Song \(min(model.index + 1, total)) of \(total)")
@@ -135,6 +143,7 @@ struct DailyGuessView: View {
         .safeAreaInset(edge: .bottom) {
             Button { model.lockIn() } label: { PrimaryLabel(title: "Lock In & Reveal") }
                 .primaryButton()
+                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                 .disabled(!model.canLockIn)
                 .padding(.horizontal, 16)
                 .padding(.vertical, 10)
@@ -195,9 +204,9 @@ struct DailyRevealedCard: View {
         ScrollView {
             VStack(spacing: 14) {
                 MysteryCoverView(card: daily.card, isRevealed: true, player: app.player, onReveal: {})
-                    .frame(height: 190)
+                    .frame(height: 160)
                 HStack(spacing: 10) {
-                    mark(ClueBuilder.decade(daily.decade), isRight: guess?.decadeRight == true)
+                    mark("the " + ClueBuilder.decade(daily.decade), isRight: guess?.decadeRight == true)
                     mark(daily.genre, isRight: guess?.genreRight == true)
                 }
                 RevealedDetails(card: daily.card)
@@ -210,8 +219,11 @@ struct DailyRevealedCard: View {
     }
 
     private func mark(_ text: String, isRight: Bool) -> some View {
-        Label(text, systemImage: isRight ? "checkmark.circle.fill" : "xmark.circle.fill")
+        Label(isRight ? "Yes, \(text)" : "It was \(text)", systemImage: isRight ? "checkmark.circle.fill" : "xmark.circle.fill")
             .font(.subheadline.weight(.semibold))
+            .lineLimit(1)
+            .minimumScaleFactor(0.6)
+            .padding(.horizontal, 8)
             .foregroundStyle(isRight ? .green : .red)
             .frame(maxWidth: .infinity, minHeight: 40)
             .background((isRight ? Color.green : .red).opacity(0.15), in: .capsule)

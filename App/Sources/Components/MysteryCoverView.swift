@@ -76,14 +76,17 @@ struct MysteryCoverView: View {
     }
 
     private var mystery: some View {
-        Color.mysteryCover.overlay {
+        GeometryReader { proxy in
+            // On small phones the cover is short, and the player takes its lower 60 points.
+            let isShort = proxy.size.height < 180
             Text(verbatim: "?")
-                .font(.system(size: min(glyph, 150), weight: .heavy, design: .rounded))
+                .font(.system(size: isShort ? max(proxy.size.height - 70, 30) : min(glyph, 150), weight: .heavy, design: .rounded))
                 .foregroundStyle(Color.mysteryGlyph)
-                .minimumScaleFactor(0.4)
-                .padding(.bottom, 24)
+                .padding(.bottom, isShort ? 52 : 24)
+                .frame(width: proxy.size.width, height: proxy.size.height)
                 .accessibilityLabel("Mystery song")
         }
+        .background(Color.mysteryCover)
     }
 
     private func side(angle: Double, @ViewBuilder content: () -> some View) -> some View {
