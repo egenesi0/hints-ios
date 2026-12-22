@@ -1,0 +1,74 @@
+[
+ {
+  "id": "late-night",
+  "title": "Late Night",
+  "subtitle": "Slow, dark, nocturnal",
+  "tags": [
+   "chillwave",
+   "dream pop",
+   "downtempo"
+  ],
+  "accentHex": "#5E5CE6",
+  "iconName": "moon.stars.fill"
+ },
+ {
+  "id": "sunny",
+  "title": "Sunny Side",
+  "subtitle": "Bright, warm, windows down",
+  "tags": [
+   "indie pop",
+   "surf rock",
+   "soul"
+  ],
+  "accentHex": "#FF9F0A",
+  "iconName": "sun.max.fill"
+ },
+ {
+  "id": "focus",
+  "title": "Deep Focus",
+  "subtitle": "Calm, steady, no words",
+  "tags": [
+   "ambient",
+   "post-rock",
+   "modern classical"
+  ],
+  "accentHex": "#64D2FF",
+  "iconName": "headphones"
+ },
+ {
+  "id": "dance",
+  "title": "Kitchen Disco",
+  "subtitle": "Made to move",
+  "tags": [
+   "disco",
+   "funk",
+   "nu disco"
+  ],
+  "accentHex": "#FF375F",
+  "iconName": "figure.dance"
+ },
+ {
+  "id": "heartache",
+  "title": "Heartache",
+  "subtitle": "Sad songs, good company",
+  "tags": [
+   "slowcore",
+   "singer-songwriter",
+   "sadcore"
+  ],
+  "accentHex": "#BF5AF2",
+  "iconName": "cloud.rain.fill"
+ },
+ {
+  "id": "loud",
+  "title": "Turn It Up",
+  "subtitle": "Loud, fast, a little rude",
+  "tags": [
+   "punk",
+   "garage rock",
+   "noise rock"
+  ],
+  "accentHex": "#FF453A",
+  "iconName": "bolt.fill"
+ }
+]

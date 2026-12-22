@@ -1,0 +1,192 @@
+import HintsCore
+import SwiftUI
+
+struct CrateView: View {
+    @Environment(AppModel.self) private var app
+    @State private var filter: String?
+    @State private var opened: SwipeRecord?
+    @State private var showsSettings = Launch.screen == .settings
+    @State private var canSavePlaylist = false
+    @State private var hasSaved = PlaylistExporter.hasExported
+    @State private var isSaving = false
+    @State private var notice: String?
+
+    private var records: [SwipeRecord] {
+        app.store.crate.filter { record in filter.map { record.tags.contains($0) } ?? true }
+    }
+
+    /// The most common tags in the Crate.
+    private var filters: [String] {
+        var counts: [String: Int] = [:]
+        for record in app.store.crate { for tag in record.tags { counts[tag, default: 0] += 1 } }
+        return counts.sorted { ($0.value, $1.key) > ($1.value, $0.key) }.prefix(8).map(\.key)
+    }
+
+    var body: some View {
+        NavigationStack {
+            Group {
+                if app.store.crate.isEmpty {
+                    HumMessage(mood: .idle, title: "Songs you like will land here", message: "Swipe right on a song to keep it.") { EmptyView() }
+                } else {
+                    list
+                }
+            }
+            .background(Color.screen)
+            .navigationTitle("Crate")
+            .toolbar {
+                ToolbarItemGroup(placement: .topBarTrailing) {
+                    exportMenu
+                    Button("Settings", systemImage: "gearshape") { showsSettings = true }
+                }
+            }
+            .sheet(item: $opened) { CrateDetail(record: $0) }
+            .sheet(isPresented: $showsSettings) { SettingsView() }
+            .alert("Apple Music", isPresented: Binding(get: { notice != nil }, set: { if !$0 { notice = nil } })) {
+                Button("OK") {}
+            } message: {
+                Text(notice ?? "")
+            }
+            .task { canSavePlaylist = await PlaylistExporter.isAvailable() }
+        }
+    }
+
+    private var list: some View {
+        List {
+            Section {
+                ForEach(records) { record in
+                    Button { opened = record } label: { CrateRowView(record: record) }
+                        .foregroundStyle(.primary)
+                        .swipeActions(edge: .trailing) {
+                            Button("Remove", systemImage: "trash", role: .destructive) { app.store.removeFromCrate(record) }
+                        }
+                }
+            } header: {
+                VStack(alignment: .leading, spacing: 14) {
+                    Text(hasSaved ? "\(app.store.crate.count) liked · saved to “hints” in Apple Music" : "\(app.store.crate.count) liked")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .padding(.horizontal, 4)
+                    filterRow
+                }
+                .textCase(nil)
+                .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
+            }
+        }
+        .listStyle(.insetGrouped)
+        .onChange(of: app.store.crate.count) {
+            if let filter, !filters.contains(filter) { self.filter = nil }
+        }
+    }
+
+    private var filterRow: some View {
+        ScrollView(.horizontal) {
+            HStack(spacing: 8) {
+                chip("All", isOn: filter == nil) { filter = nil }
+                ForEach(filters, id: \.self) { tag in
+                    chip(tag.prefix(1).uppercased() + tag.dropFirst(), isOn: filter == tag) { filter = tag }
+                }
+            }
+        }
+        .scrollIndicators(.hidden)
+        .scrollClipDisabled()
+    }
+
+    private func chip(_ title: String, isOn: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title)
+                .font(.subheadline.weight(isOn ? .semibold : .regular))
+                .foregroundStyle(isOn ? Color(.systemBackground) : .primary)
+                .padding(.horizontal, 15)
+                .frame(minHeight: 36)
+                .background(isOn ? Color.primary : Color.panel, in: .capsule)
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isOn ? .isSelected : [])
+    }
+
+    private var exportMenu: some View {
+        let cards = app.store.crate.map(\.card)
+        return Menu {
+            if canSavePlaylist {
+                Button("Save to Apple Music", systemImage: "music.note.list") { save(cards) }.disabled(isSaving)
+            }
+            Button("Copy Tracklist", systemImage: "doc.on.doc") { UIPasteboard.general.string = Links.tracklist(cards) }
+            ShareLink(item: shareText) { Label("Share Links", systemImage: "link") }
+        } label: {
+            Label("Export", systemImage: "square.and.arrow.up")
+        }
+        .disabled(cards.isEmpty)
+    }
+
+    private var shareText: String {
+        app.store.crate.compactMap { record in
+            let card = record.card
+            return Links.share(card, links: app.links(for: card)).map { "\(card.artist) - \(card.title)\n\($0.absoluteString)" }
+        }
+        .joined(separator: "\n\n")
+    }
+
+    private func save(_ cards: [SongCard]) {
+        isSaving = true
+        Task {
+            do {
+                let added = try await PlaylistExporter.save(songIDs: cards.map(\.id))
+                notice = added == 0 ? "Your “hints” playlist is up to date." : "Added \(added) songs to your “hints” playlist."
+            } catch {
+                notice = error.localizedDescription
+            }
+            hasSaved = PlaylistExporter.hasExported
+            canSavePlaylist = await PlaylistExporter.isAvailable()
+            isSaving = false
+        }
+    }
+}
+
+struct CrateRowView: View {
+    let record: SwipeRecord
+
+    var body: some View {
+        HStack(spacing: 12) {
+            ArtworkView(url: record.card.artworkURL)
+                .frame(width: 48, height: 48)
+                .clipShape(.rect(cornerRadius: 8))
+            VStack(alignment: .leading, spacing: 2) {
+                Text(record.cachedTitle)
+                Text([record.cachedArtist, record.tags.first ?? ""].filter { !$0.isEmpty }.joined(separator: " · "))
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+            .lineLimit(2)
+            Spacer(minLength: 0)
+            if record.swipedAt.timeIntervalSinceNow > -86_400 / 4 {
+                Text("New").font(.footnote).foregroundStyle(.secondary)
+            }
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// A liked song, opened from the list. It uses the app's player, and stops it when closed.
+struct CrateDetail: View {
+    let record: SwipeRecord
+    @Environment(AppModel.self) private var app
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 14) {
+                MysteryCoverView(card: record.card, isRevealed: true, player: app.player, onReveal: {})
+                    .frame(height: 240)
+                RevealedDetails(card: record.card, clues: record.cluesRevealed)
+            }
+            .padding(16)
+            .padding(.top, 14)
+        }
+        .presentationDetents([.medium, .large])
+        .presentationDragIndicator(.visible)
+        .task {
+            app.player.load(record.card.previewURL, autoplay: false)
+            await app.fetchLinks(for: record.card)
+        }
+        .onDisappear { app.player.pause() }
+    }
+}

@@ -1,0 +1,38 @@
+import Foundation
+import HintsCore
+import MusicKit
+
+/// Apple's catalog through MusicKit when the user allowed it, else through the iTunes Search API.
+struct MusicKitCatalog: CatalogResolver {
+    func resolve(title: String, artist: String) async throws -> ResolvedTrack? {
+        if MusicAuthorization.currentStatus == .authorized,
+           let track = try? await searchMusicKit(title: title, artist: artist) {
+            return track
+        }
+        return try await searchITunes(title: title, artist: artist)
+    }
+
+    private func searchMusicKit(title: String, artist: String) async throws -> ResolvedTrack? {
+        var request = MusicCatalogSearchRequest(term: "\(artist) \(title)", types: [Song.self])
+        request.limit = 10
+        let songs = try await request.response().songs
+        let tracks = songs.map { song in
+            ResolvedTrack(
+                id: song.id.rawValue, title: song.title, artist: song.artistName, album: song.albumTitle,
+                releaseYear: song.releaseDate.map { Calendar(identifier: .gregorian).component(.year, from: $0) },
+                artworkURL: song.artwork?.url(width: 600, height: 600),
+                previewURL: song.previewAssets?.first?.url, appleMusicURL: song.url
+            )
+        }
+        return CatalogMatch.best(Array(tracks), title: title, artist: artist)
+    }
+
+    private func searchITunes(title: String, artist: String) async throws -> ResolvedTrack? {
+        let country = Locale.current.region?.identifier ?? "US"
+        guard let url = ITunesSearch.url(title: title, artist: artist, country: country) else { return nil }
+        let (data, response) = try await URLSession.shared.data(from: url)
+        // Apple allows about 20 searches a minute, then answers 403.
+        guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
+        return CatalogMatch.best(try ITunesSearch.tracks(from: data), title: title, artist: artist)
+    }
+}

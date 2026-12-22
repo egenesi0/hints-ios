@@ -65,7 +65,20 @@ shoot() {
 }
 
 shots=(
-  "1-hum|-screen hum"
+  "01-onboarding|-demo YES -screen onboarding1"
+  "02-artists|-demo YES -screen onboarding2"
+  "03-service|-demo YES -screen onboarding3"
+  "04-discover|-demo YES -screen discover"
+  "05-drag|-demo YES -screen drag"
+  "06-revealed|-demo YES -screen revealed"
+  "07-caughtup|-demo YES -screen caughtup"
+  "08-offline|-demo YES -screen offline"
+  "09-daily|-demo YES -screen daily"
+  "10-dailyreveal|-demo YES -screen dailyreveal"
+  "11-dailydone|-demo YES -screen dailydone"
+  "12-crate|-demo YES -screen crate"
+  "13-settings|-demo YES -screen settings"
+  "14-hum|-demo YES -screen hum"
 )
 
 # The main set on a 6.3" Pro, light and dark.

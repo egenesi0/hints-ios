@@ -36,6 +36,9 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         ITSAppUsesNonExemptEncryption: false
+        # The address of the deployed proxy/ Worker. While it is empty the app plays its bundled songs.
+        HintsProxyURL: $(HINTS_PROXY_URL)
+        NSAppleMusicUsageDescription: hints finds songs in the Apple Music catalog and saves the ones you like to a playlist called “hints”.
         LSApplicationCategoryType: public.app-category.music
         LSRequiresIPhoneOS: true
         UIAppFonts: [Syne-ExtraBold.ttf]
@@ -54,6 +57,7 @@ targets:
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         CODE_SIGN_STYLE: Automatic
         ENABLE_PREVIEWS: YES
+        HINTS_PROXY_URL: ""
 
 schemes:
   Hints:

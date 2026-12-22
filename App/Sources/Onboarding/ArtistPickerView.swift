@@ -1,0 +1,147 @@
+import HintsCore
+import SwiftUI
+
+struct ArtistPickerView: View {
+    @Binding var picks: [String]
+
+    @Environment(AppModel.self) private var app
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @State private var search = ""
+    @State private var hum = HumReactor(resting: .idle)
+    @State private var artists: [String] = Bundle.main.json("onboarding_artists")
+
+    private static let limit = 5
+
+    private var results: [String] {
+        let key = ArtistKey.make(search)
+        return key.isEmpty ? artists : artists.filter { ArtistKey.make($0).contains(key) }
+    }
+
+    /// Any artist can be typed, even one that isn't on the list.
+    private var typed: String? {
+        let name = search.trimmingCharacters(in: .whitespacesAndNewlines)
+        let isKnown = artists.contains { ArtistKey.make($0) == ArtistKey.make(name) }
+        return name.count < 2 || isKnown ? nil : name
+    }
+
+    private var comment: LocalizedStringKey {
+        switch picks.count {
+        case 0: "Pick a few artists you never skip. Three is enough."
+        case 1: "Oh, I know that one! I think. Two more?"
+        case 2: "Good ears. One more."
+        case 3: "Three already? Great taste. One or two more helps."
+        case 4: "Ooh. There's room for one more."
+        default: "Perfect. I'll remember those. Probably."
+        }
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 20) {
+                HStack(alignment: .center, spacing: 14) {
+                    HumView(mood: hum.mood, size: typeSize.isAccessibilitySize ? 70 : 104)
+                    Text(comment)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(16)
+                        .background(Color.panel, in: UnevenRoundedRectangle(topLeadingRadius: 22, bottomLeadingRadius: 6, bottomTrailingRadius: 22, topTrailingRadius: 22, style: .continuous))
+                }
+                Text("Who do you love?").font(.title.bold()).accessibilityAddTraits(.isHeader)
+                searchField
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: typeSize.isAccessibilitySize ? 150 : 96), spacing: 14, alignment: .top)], spacing: 20) {
+                    if let typed {
+                        Button { add(typed) } label: { ArtistCircle(name: typed, isPicked: false, symbol: "plus") }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel("Add \(typed)")
+                    }
+                    ForEach(results, id: \.self) { name in
+                        let isPicked = picks.contains(name)
+                        Button { toggle(name) } label: { ArtistCircle(name: name, isPicked: isPicked) }
+                            .buttonStyle(.plain)
+                            .disabled(!isPicked && picks.count >= Self.limit)
+                            .accessibilityAddTraits(isPicked ? .isSelected : [])
+                    }
+                }
+            }
+            .padding(.horizontal, 24)
+            .padding(.vertical, 28)
+            .frame(maxWidth: 560)
+            .frame(maxWidth: .infinity)
+        }
+        .scrollDismissesKeyboard(.interactively)
+    }
+
+    private var searchField: some View {
+        HStack(spacing: 10) {
+            Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
+            TextField("Search artists", text: $search)
+                .autocorrectionDisabled()
+                .submitLabel(.done)
+                .onSubmit { if let typed { add(typed) } }
+            if !search.isEmpty {
+                Button("Clear", systemImage: "xmark.circle.fill") { search = "" }
+                    .labelStyle(.iconOnly).foregroundStyle(.secondary)
+            }
+        }
+        .padding(.horizontal, 16)
+        .frame(minHeight: 46)
+        .background(Color.panel, in: .capsule)
+    }
+
+    private func toggle(_ name: String) {
+        if let index = picks.firstIndex(of: name) {
+            picks.remove(at: index)
+        } else {
+            picks.append(name)
+            hum.react(.like)
+            app.haptics.clue()
+        }
+    }
+
+    private func add(_ name: String) {
+        guard picks.count < Self.limit else { return }
+        artists.insert(name, at: 0)
+        search = ""
+        toggle(name)
+    }
+}
+
+private struct ArtistCircle: View {
+    let name: String
+    let isPicked: Bool
+    var symbol: String?
+
+    /// Dark enough for white text, and the same on every launch.
+    private var color: Color {
+        let colors = ["#1E3557", "#6E2C44", "#26454F", "#3B5A3F", "#4B3C78", "#8A4B1E"]
+        return Color(hex: colors[name.unicodeScalars.reduce(0) { $0 + Int($1.value) } % colors.count])
+    }
+
+    var body: some View {
+        VStack(spacing: 8) {
+            Circle()
+                .fill(color)
+                .overlay {
+                    Group {
+                        if let symbol { Image(systemName: symbol) } else { Text(name.prefix(1).uppercased()) }
+                    }
+                    .font(.system(size: 34, weight: .bold))
+                    .foregroundStyle(.white)
+                }
+                .padding(5)
+                .overlay { if isPicked { Circle().strokeBorder(Color.accentColor, lineWidth: 3) } }
+                .overlay(alignment: .bottomTrailing) {
+                    if isPicked {
+                        Image(systemName: "checkmark")
+                            .font(.system(size: 12, weight: .bold))
+                            .foregroundStyle(Color.accentInk)
+                            .frame(width: 28, height: 28)
+                            .background(Color.accentColor, in: .circle)
+                    }
+                }
+                .frame(width: 96, height: 96)
+            Text(name).font(.footnote).multilineTextAlignment(.center).lineLimit(2)
+        }
+        .frame(maxWidth: .infinity)
+        .contentShape(.rect)
+    }
+}

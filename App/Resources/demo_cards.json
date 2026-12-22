@@ -1,0 +1,616 @@
+{
+ "cards": [
+  {
+   "id": "997914096",
+   "title": "Space Song",
+   "artist": "Beach House",
+   "artistKey": "beach house",
+   "album": "Depression Cherry",
+   "releaseYear": 2015,
+   "tags": [
+    "dream pop",
+    "indie"
+   ],
+   "listeners": 3400000,
+   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/09/e0/d5/09e0d559-0682-f0f0-5e0c-3cd11e3114fd/beachhouse_depressioncherry_2400_300.jpg/600x600bb.jpg",
+   "previewURL": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/41/61/14/416114cc-282e-4c76-2808-a3eb9c3f973d/mzaf_6665874998714897722.plus.aac.p.m4a",
+   "appleMusicURL": "https://music.apple.com/us/album/space-song/997913392?i=997914096&uo=4",
+   "reasons": [
+    "Slowdive"
+   ],
+   "clues": [],
+   "source": "similar"
+  },
+  {
+   "id": "1719975688",
+   "title": "Show Me How",
+   "artist": "Men I Trust",
+   "artistKey": "men i trust",
+   "album": "Show Me How - Single",
+   "releaseYear": 2018,
+   "tags": [
+    "dream pop",
+    "indie pop"
+   ],
+   "listeners": 1500000,
+   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/cf/57/39/cf5739e6-332a-e64c-bed0-b763893c0517/artwork.jpg/600x600bb.jpg",
+   "previewURL": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/88/eb/69/88eb69f2-9029-7791-b54f-55e18a05cc99/mzaf_15673037154131469534.plus.aac.p.m4a",
+   "appleMusicURL": "https://music.apple.com/us/album/show-me-how/1719975687?i=1719975688&uo=4",
+   "reasons": [
+    "Beach House"
+   ],
+   "clues": [],
+   "source": "similar"
+  },
+  {
+   "id": "1299241645",
+   "title": "Maria También",
+   "artist": "Khruangbin",
+   "artistKey": "khruangbin",
+   "album": "Con Todo El Mundo",
+   "releaseYear": 2017,
+   "tags": [
+    "psychedelic",
+    "funk"
+   ],
+   "listeners": 1700000,
+   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/17/67/2e/17672e3b-9d01-2d5e-9b43-38f44b40f654/656605145365.jpg/600x600bb.jpg",
+   "previewURL": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/08/26/cc/0826ccbb-9d64-8077-b9d1-3bce0dc13b89/mzaf_13645777050131647488.plus.aac.p.m4a",
+   "appleMusicURL": "https://music.apple.com/us/album/maria-tambi%C3%A9n/1299241642?i=1299241645&uo=4",
+   "reasons": [
+    "Men I Trust"
+   ],
+   "clues": [],
+   "source": "similar"
+  },
+  {
+   "id": "1651310198",
+   "title": "Archie, Marry Me",
+   "artist": "Alvvays",
+   "artistKey": "alvvays",
+   "album": "Alvvays",
+   "releaseYear": 2014,
+   "tags": [
+    "indie pop",
+    "noise pop"
+   ],
+   "listeners": 1300000,
+   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/90/78/52/907852ec-15c8-c6cb-c810-6912dd18577d/644110028297.png/600x600bb.jpg",
+   "previewURL": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1b/47/28/1b47285f-1896-37e1-692e-80e6374050af/mzaf_3445924401998978338.plus.aac.p.m4a",
+   "appleMusicURL": "https://music.apple.com/us/album/archie-marry-me/1651310191?i=1651310198&uo=4",
+   "reasons": [
+    "Beach House"
+   ],
+   "clues": [],
+   "source": "similar"
+  },
+  {
+   "id": "292885262",
+   "title": "When the Sun Hits",
+   "artist": "Slowdive",
+   "artistKey": "slowdive",
+   "album": "Souvlaki",
+   "releaseYear": 1993,
+   "tags": [
+    "shoegaze",
+    "dream pop"
+   ],
+   "listeners": 1600000,
+   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/1b/50/ad/1b50adc8-139b-1ad9-8500-cc2eb93faf17/888880730831.jpg/600x600bb.jpg",
+   "previewURL": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8c/d6/29/8cd62943-9c69-3f1b-79b9-fad0883a0e9a/mzaf_9349941370226318512.plus.aac.p.m4a",
+   "appleMusicURL": "https://music.apple.com/us/album/when-the-sun-hits/292885238?i=292885262&uo=4",
+   "reasons": [
+    "Beach House"
+   ],
+   "clues": [],
+   "source": "similar"
+  },
+  {
+   "id": "1146195714",
+   "title": "Pink + White",
+   "artist": "Frank Ocean",
+   "artistKey": "frank ocean",
+   "album": "Blonde",
+   "releaseYear": 2016,
+   "tags": [
+    "r&b",
+    "soul"
+   ],
+   "listeners": 4100000,
+   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/bb/45/68/bb4568f3-68cd-619d-fbcb-4e179916545d/BlondCover-Final.jpg/600x600bb.jpg",
+   "previewURL": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ba/11/dc/ba11dccd-16d2-9cd8-13f0-85b73acc0a09/mzaf_1304250511099243436.plus.aac.p.m4a",
+   "appleMusicURL": "https://music.apple.com/us/album/pink-white/1146195596?i=1146195714&uo=4",
+   "reasons": [
+    "Khruangbin"
+   ],
+   "clues": [],
+   "source": "similar"
+  },
+  {
+   "id": "594061856",
+   "title": "Dreams",
+   "artist": "Fleetwood Mac",
+   "artistKey": "fleetwood mac",
+   "album": "Rumours",
+   "releaseYear": 1977,
+   "tags": [
+    "classic rock",
+    "soft rock"
+   ],
+   "listeners": 4800000,
+   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/4d/13/ba/4d13bac3-d3d5-7581-2c74-034219eadf2b/081227970949.jpg/600x600bb.jpg",
+   "previewURL": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d4/37/e7/d437e72a-c41b-332c-f196-bee295a9d673/mzaf_11574904347171701919.plus.aac.p.m4a",
+   "appleMusicURL": "https://music.apple.com/us/album/dreams/594061854?i=594061856&uo=4",
+   "reasons": [
+    "Air"
+   ],
+   "clues": [],
+   "source": "similar"
+  },
+  {
+   "id": "1674599206",
+   "title": "Midnight City",
+   "artist": "M83",
+   "artistKey": "m83",
+   "album": "Midnight City (Remix EP) - EP",
+   "releaseYear": 2011,
+   "tags": [
+    "synthpop",
+    "electronic"
+   ],
+   "listeners": 3300000,
+   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/5b/f3/4b/5bf34b53-c1f5-bf0e-1492-59c4e2dae012/cover.jpg/600x600bb.jpg",
+   "previewURL": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bd/17/7c/bd177c21-4443-77b2-208d-697d64c0ea32/mzaf_4691511480100179521.plus.aac.p.m4a",
+   "appleMusicURL": "https://music.apple.com/us/album/midnight-city/1674598530?i=1674599206&uo=4",
+   "reasons": [
+    "Air"
+   ],
+   "clues": [],
+   "source": "similar"
+  },
+  {
+   "id": "268443097",
+   "title": "So What",
+   "artist": "Miles Davis",
+   "artistKey": "miles davis",
+   "album": "Kind of Blue",
+   "releaseYear": 1959,
+   "tags": [
+    "jazz",
+    "cool jazz"
+   ],
+   "listeners": 2300000,
+   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music/7f/9f/d6/mzi.vtnaewef.jpg/600x600bb.jpg",
+   "previewURL": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/54/e8/0a/54e80a8b-1d60-6b59-e908-6fd65c4ff783/mzaf_2469862574651846302.plus.aac.p.m4a",
+   "appleMusicURL": "https://music.apple.com/us/album/so-what/268443092?i=268443097&uo=4",
+   "reasons": [
+    "Khruangbin"
+   ],
+   "clues": [],
+   "source": "similar"
+  },
+  {
+   "id": "124921347",
+   "title": "Once In a Lifetime",
+   "artist": "Talking Heads",
+   "artistKey": "talking heads",
+   "album": "Remain In Light (Deluxe Version)",
+   "releaseYear": 1980,
+   "tags": [
+    "new wave",
+    "art rock"
+   ],
+   "listeners": 2700000,
+   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/48/9c/21/489c217b-d228-59a3-296d-6fa1d90776b7/dj.bpkztuma.jpg/600x600bb.jpg",
+   "previewURL": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c2/d8/e2/c2d8e26c-01b8-0d59-39d5-867086338e43/mzaf_4814700109397140137.plus.aac.p.m4a",
+   "appleMusicURL": "https://music.apple.com/us/album/once-in-a-lifetime/124922154?i=124921347&uo=4",
+   "reasons": [
+    "Air"
+   ],
+   "clues": [],
+   "source": "similar"
+  },
+  {
+   "id": "1612544004",
+   "title": "Enjoy the Silence",
+   "artist": "Depeche Mode",
+   "artistKey": "depeche mode",
+   "album": "Violator  The 12\" Singles",
+   "releaseYear": 1990,
+   "tags": [
+    "synthpop",
+    "new wave"
+   ],
+   "listeners": 3900000,
+   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/a1/67/9c/a1679c06-1050-239c-bd3a-c374f7c6459e/886449952601.jpg/600x600bb.jpg",
+   "previewURL": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/eb/ea/96/ebea965e-31b5-b75d-9e9b-260e35a7013c/mzaf_11893712329603215445.plus.aac.p.m4a",
+   "appleMusicURL": "https://music.apple.com/us/album/enjoy-the-silence/1612543823?i=1612544004&uo=4",
+   "reasons": [
+    "Air"
+   ],
+   "clues": [],
+   "source": "similar"
+  },
+  {
+   "id": "264720106",
+   "title": "Electric Feel",
+   "artist": "MGMT",
+   "artistKey": "mgmt",
+   "album": "Oracular Spectacular",
+   "releaseYear": 2007,
+   "tags": [
+    "indie",
+    "psychedelic"
+   ],
+   "listeners": 3800000,
+   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/72/f3/ed/72f3edba-cbb0-4887-bb89-4aedf97ecd12/888880287779.jpg/600x600bb.jpg",
+   "previewURL": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/47/4a/00/474a0001-c9af-5e52-af16-695889678761/mzaf_2030537019671750043.plus.aac.p.m4a",
+   "appleMusicURL": "https://music.apple.com/us/album/electric-feel/264720008?i=264720106&uo=4",
+   "reasons": [
+    "Men I Trust"
+   ],
+   "clues": [],
+   "source": "similar"
+  },
+  {
+   "id": "1440838060",
+   "title": "Let It Happen",
+   "artist": "Tame Impala",
+   "artistKey": "tame impala",
+   "album": "Currents",
+   "releaseYear": 2015,
+   "tags": [
+    "psychedelic rock",
+    "indie"
+   ],
+   "listeners": 3700000,
+   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/a8/2e/b4/a82eb490-f30a-a321-461a-0383c88fec95/15UMGIM23316.rgb.jpg/600x600bb.jpg",
+   "previewURL": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/77/68/1f/77681ffc-56e6-813c-e1bc-d94a9b5893c1/mzaf_570579359857462588.plus.aac.p.m4a",
+   "appleMusicURL": "https://music.apple.com/us/album/let-it-happen/1440838039?i=1440838060&uo=4",
+   "reasons": [
+    "Khruangbin"
+   ],
+   "clues": [],
+   "source": "similar"
+  },
+  {
+   "id": "693063876",
+   "title": "La Femme d'argent",
+   "artist": "Air",
+   "artistKey": "air",
+   "album": "Moon Safari",
+   "releaseYear": 1998,
+   "tags": [
+    "downtempo",
+    "electronic"
+   ],
+   "listeners": 2300000,
+   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/d1/f9/26/d1f926e7-e996-7166-3744-0710a82177ac/017046664455.jpg/600x600bb.jpg",
+   "previewURL": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ab/65/30/ab65300f-3134-9391-4f1a-329e2bbd946b/mzaf_743568926842265821.plus.aac.p.m4a",
+   "appleMusicURL": "https://music.apple.com/us/album/la-femme-dargent/693063670?i=693063876&uo=4",
+   "reasons": [
+    "Khruangbin"
+   ],
+   "clues": [],
+   "source": "similar"
+  },
+  {
+   "id": "1440653206",
+   "title": "Glory Box",
+   "artist": "Portishead",
+   "artistKey": "portishead",
+   "album": "Dummy",
+   "releaseYear": 1994,
+   "tags": [
+    "trip-hop",
+    "downtempo"
+   ],
+   "listeners": 2900000,
+   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/c1/71/93/c1719342-df7d-e9c5-c87c-53dae5afb289/00042282855329.rgb.jpg/600x600bb.jpg",
+   "previewURL": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/40/b2/a4/40b2a45b-eacf-818f-7af6-f7f8b3885230/mzaf_16256497095178600689.plus.aac.p.m4a",
+   "appleMusicURL": "https://music.apple.com/us/album/glory-box/1440653096?i=1440653206&uo=4",
+   "reasons": [
+    "Air"
+   ],
+   "clues": [],
+   "source": "similar"
+  },
+  {
+   "id": "1097863108",
+   "title": "Everything In Its Right Place",
+   "artist": "Radiohead",
+   "artistKey": "radiohead",
+   "album": "Kid A",
+   "releaseYear": 2000,
+   "tags": [
+    "alternative",
+    "electronic"
+   ],
+   "listeners": 6100000,
+   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/bd/8e/13/bd8e1358-b367-a689-cb84-cebd0b067dc4/634904078263.png/600x600bb.jpg",
+   "previewURL": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c5/eb/e3/c5ebe37f-2f48-0daf-dfe3-2a138386925d/mzaf_12219830978364632777.plus.aac.p.m4a",
+   "appleMusicURL": "https://music.apple.com/us/album/everything-in-its-right-place/1097862870?i=1097863108&uo=4",
+   "reasons": [
+    "Air"
+   ],
+   "clues": [],
+   "source": "similar"
+  },
+  {
+   "id": "1436646794",
+   "title": "Motion Sickness",
+   "artist": "Phoebe Bridgers",
+   "artistKey": "phoebe bridgers",
+   "album": "Stranger in the Alps (Deluxe Edition)",
+   "releaseYear": 2017,
+   "tags": [
+    "indie folk",
+    "singer-songwriter"
+   ],
+   "listeners": 1900000,
+   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e0/26/47/e02647bc-2135-6bb0-0efe-1fca80dfbd37/60221.jpg/600x600bb.jpg",
+   "previewURL": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/44/96/b6/4496b687-b53c-4c84-bc6f-f43a353a2405/mzaf_7851603739007195202.plus.aac.p.m4a",
+   "appleMusicURL": "https://music.apple.com/us/album/motion-sickness/1436646549?i=1436646794&uo=4",
+   "reasons": [
+    "Beach House"
+   ],
+   "clues": [],
+   "source": "similar"
+  },
+  {
+   "id": "321980767",
+   "title": "Sweet Disposition",
+   "artist": "The Temper Trap",
+   "artistKey": "the temper trap",
+   "album": "(500) Days of Summer (Music from the Motion Picture)",
+   "releaseYear": 2008,
+   "tags": [
+    "indie rock",
+    "alternative"
+   ],
+   "listeners": 2000000,
+   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Features/fc/78/d1/dj.ktqhcjke.jpg/600x600bb.jpg",
+   "previewURL": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/cd/c2/61/cdc2613e-68fb-a9d2-a4ff-2b81b8198661/mzaf_2072058245092970031.plus.aac.p.m4a",
+   "appleMusicURL": "https://music.apple.com/us/album/sweet-disposition/321980590?i=321980767&uo=4",
+   "reasons": [
+    "Beach House"
+   ],
+   "clues": [],
+   "source": "similar"
+  },
+  {
+   "id": "1706916906",
+   "title": "Blue Monday",
+   "artist": "New Order",
+   "artistKey": "new order",
+   "album": "Substance (2023 Expanded Reissue)",
+   "releaseYear": 1983,
+   "tags": [
+    "new wave",
+    "synthpop"
+   ],
+   "listeners": 3100000,
+   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/6d/0d/22/6d0d22ce-f67c-2195-eac9-79db5554b4da/5054197790454.jpg/600x600bb.jpg",
+   "previewURL": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/50/ee/17/50ee175f-c6e2-fe99-f1df-6d7ffd9cfc33/mzaf_17047124584883293391.plus.aac.p.m4a",
+   "appleMusicURL": "https://music.apple.com/us/album/blue-monday-2023-digital-master/1706916897?i=1706916906&uo=4",
+   "reasons": [
+    "Beach House"
+   ],
+   "clues": [],
+   "source": "similar"
+  },
+  {
+   "id": "1436857873",
+   "title": "Seventeen",
+   "artist": "Sharon Van Etten",
+   "artistKey": "sharon van etten",
+   "album": "Remind Me Tomorrow",
+   "releaseYear": 2019,
+   "tags": [
+    "indie rock",
+    "singer-songwriter"
+   ],
+   "listeners": 190000,
+   "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/00/06/f3/0006f34f-a5cf-a6bf-edbe-62b826faf64c/dj.srbbhdke.jpg/600x600bb.jpg",
+   "previewURL": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2b/fe/14/2bfe14f7-4028-597d-921e-c200462669a8/mzaf_3213024548740816782.plus.aac.p.m4a",
+   "appleMusicURL": "https://music.apple.com/us/album/seventeen/1436857685?i=1436857873&uo=4",
+   "reasons": [
+    "Beach House"
+   ],
+   "clues": [],
+   "source": "similar"
+  }
+ ],
+ "daily": [
+  {
+   "card": {
+    "id": "268443097",
+    "title": "So What",
+    "artist": "Miles Davis",
+    "artistKey": "miles davis",
+    "album": "Kind of Blue",
+    "releaseYear": 1959,
+    "tags": [
+     "jazz",
+     "cool jazz"
+    ],
+    "listeners": 2300000,
+    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music/7f/9f/d6/mzi.vtnaewef.jpg/600x600bb.jpg",
+    "previewURL": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/54/e8/0a/54e80a8b-1d60-6b59-e908-6fd65c4ff783/mzaf_2469862574651846302.plus.aac.p.m4a",
+    "appleMusicURL": "https://music.apple.com/us/album/so-what/268443092?i=268443097&uo=4",
+    "reasons": [],
+    "clues": [
+     "Smoky, loose, late at night."
+    ],
+    "source": "daily"
+   },
+   "mood": "Smoky, loose, late at night.",
+   "decade": 1950,
+   "genre": "Jazz",
+   "decadeOptions": [
+    1950,
+    1960,
+    1970,
+    1980
+   ],
+   "genreOptions": [
+    "Soul",
+    "Jazz",
+    "Bossa nova",
+    "Funk"
+   ]
+  },
+  {
+   "card": {
+    "id": "1440653206",
+    "title": "Glory Box",
+    "artist": "Portishead",
+    "artistKey": "portishead",
+    "album": "Dummy",
+    "releaseYear": 1994,
+    "tags": [
+     "trip-hop",
+     "downtempo"
+    ],
+    "listeners": 2900000,
+    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/c1/71/93/c1719342-df7d-e9c5-c87c-53dae5afb289/00042282855329.rgb.jpg/600x600bb.jpg",
+    "previewURL": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/40/b2/a4/40b2a45b-eacf-818f-7af6-f7f8b3885230/mzaf_16256497095178600689.plus.aac.p.m4a",
+    "appleMusicURL": "https://music.apple.com/us/album/glory-box/1440653096?i=1440653206&uo=4",
+    "reasons": [],
+    "clues": [
+     "Slow, shadowy, a little uneasy."
+    ],
+    "source": "daily"
+   },
+   "mood": "Slow, shadowy, a little uneasy.",
+   "decade": 1990,
+   "genre": "Trip-hop",
+   "decadeOptions": [
+    1970,
+    1980,
+    1990,
+    2000
+   ],
+   "genreOptions": [
+    "Dream pop",
+    "Trip-hop",
+    "Soul",
+    "Jazz"
+   ]
+  },
+  {
+   "card": {
+    "id": "594061856",
+    "title": "Dreams",
+    "artist": "Fleetwood Mac",
+    "artistKey": "fleetwood mac",
+    "album": "Rumours",
+    "releaseYear": 1977,
+    "tags": [
+     "classic rock",
+     "soft rock"
+    ],
+    "listeners": 4800000,
+    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/4d/13/ba/4d13bac3-d3d5-7581-2c74-034219eadf2b/081227970949.jpg/600x600bb.jpg",
+    "previewURL": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d4/37/e7/d437e72a-c41b-332c-f196-bee295a9d673/mzaf_11574904347171701919.plus.aac.p.m4a",
+    "appleMusicURL": "https://music.apple.com/us/album/dreams/594061854?i=594061856&uo=4",
+    "reasons": [],
+    "clues": [
+     "Cool, bittersweet, windows down."
+    ],
+    "source": "daily"
+   },
+   "mood": "Cool, bittersweet, windows down.",
+   "decade": 1970,
+   "genre": "Soft rock",
+   "decadeOptions": [
+    1960,
+    1970,
+    1980,
+    1990
+   ],
+   "genreOptions": [
+    "Country",
+    "Disco",
+    "Soft rock",
+    "Indie folk"
+   ]
+  },
+  {
+   "card": {
+    "id": "1706916906",
+    "title": "Blue Monday",
+    "artist": "New Order",
+    "artistKey": "new order",
+    "album": "Substance (2023 Expanded Reissue)",
+    "releaseYear": 1983,
+    "tags": [
+     "new wave",
+     "synthpop"
+    ],
+    "listeners": 3100000,
+    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/6d/0d/22/6d0d22ce-f67c-2195-eac9-79db5554b4da/5054197790454.jpg/600x600bb.jpg",
+    "previewURL": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/50/ee/17/50ee175f-c6e2-fe99-f1df-6d7ffd9cfc33/mzaf_17047124584883293391.plus.aac.p.m4a",
+    "appleMusicURL": "https://music.apple.com/us/album/blue-monday-2023-digital-master/1706916897?i=1706916906&uo=4",
+    "reasons": [],
+    "clues": [
+     "Cold, driving, made of machines."
+    ],
+    "source": "daily"
+   },
+   "mood": "Cold, driving, made of machines.",
+   "decade": 1980,
+   "genre": "Synth-pop",
+   "decadeOptions": [
+    1980,
+    1990,
+    2000,
+    2010
+   ],
+   "genreOptions": [
+    "House",
+    "Synth-pop",
+    "Punk",
+    "Hip-hop"
+   ]
+  },
+  {
+   "card": {
+    "id": "1436646794",
+    "title": "Motion Sickness",
+    "artist": "Phoebe Bridgers",
+    "artistKey": "phoebe bridgers",
+    "album": "Stranger in the Alps (Deluxe Edition)",
+    "releaseYear": 2017,
+    "tags": [
+     "indie folk",
+     "singer-songwriter"
+    ],
+    "listeners": 1900000,
+    "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e0/26/47/e02647bc-2135-6bb0-0efe-1fca80dfbd37/60221.jpg/600x600bb.jpg",
+    "previewURL": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/44/96/b6/4496b687-b53c-4c84-bc6f-f43a353a2405/mzaf_7851603739007195202.plus.aac.p.m4a",
+    "appleMusicURL": "https://music.apple.com/us/album/motion-sickness/1436646549?i=1436646794&uo=4",
+    "reasons": [],
+    "clues": [
+     "Quiet, wry, still a bit angry."
+    ],
+    "source": "daily"
+   },
+   "mood": "Quiet, wry, still a bit angry.",
+   "decade": 2010,
+   "genre": "Indie folk",
+   "decadeOptions": [
+    1990,
+    2000,
+    2010,
+    2020
+   ],
+   "genreOptions": [
+    "Indie folk",
+    "Country",
+    "Grunge",
+    "Dream pop"
+   ]
+  }
+ ]
+}
