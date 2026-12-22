@@ -104,7 +104,7 @@ public enum DailyBuilder {
     static let decades = Array(stride(from: 1950, through: 2020, by: 10))
 
     public static func build(
-        _ daily: DailyRounds, search: (_ title: String, _ artist: String) async throws -> [ResolvedTrack]
+        _ daily: DailyRounds, search: @Sendable (_ title: String, _ artist: String) async throws -> [ResolvedTrack]
     ) async throws -> DailySet {
         var cards: [DailyCard] = []
         for round in daily.rounds where cards.count < 5 {
