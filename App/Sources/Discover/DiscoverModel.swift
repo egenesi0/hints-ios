@@ -103,7 +103,7 @@ final class DiscoverModel {
         let record = app.store.record(
             card, direction, clues: cluesShown, context: mood.map { "mood:\($0.id)" } ?? "discover", links: app.links(for: card)
         )
-        undoStack = (undoStack + [(card, record)]).suffix(10)
+        undoStack = Array((undoStack + [(card: card, record: record)]).suffix(10))
         switch direction {
         case .right:
             hum.react(.like)

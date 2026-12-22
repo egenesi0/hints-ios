@@ -75,7 +75,6 @@ final class HistoryStore {
     func removeFromCrate(_ record: SwipeRecord) {
         record.direction = .up
         record.snoozedUntil = .distantFuture
-        swipes = swipes
         save()
     }
 

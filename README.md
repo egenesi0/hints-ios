@@ -10,6 +10,7 @@ The full specification is in [`docs/spec.md`](docs/spec.md).
 2. [App Store Connect](https://appstoreconnect.apple.com/apps): create the app with that bundle ID.
 3. Add the repository secrets `APPLE_TEAM_ID`, `ASC_KEY_ID`, `ASC_ISSUER_ID` and `ASC_KEY_P8` (the same values as sudoku-ios).
 4. Actions → **TestFlight** → Run workflow.
+5. Deploy the server in [`proxy/`](proxy/README.md) and put its address in `HINTS_PROXY_URL` in `App/project.yml`. Until then the app plays the 20 songs in `App/Resources/demo_cards.json`.
 
 ## Development
 
@@ -17,12 +18,13 @@ No Mac needed. The Xcode project is generated with [XcodeGen](https://github.com
 
 | Workflow | When | What |
 | --- | --- | --- |
-| Core | pushes, PRs | `swift test` on Linux and macOS |
+| Core | pushes, PRs | `swift test` on Linux and macOS, and the proxy's tests |
 | App | pushes, PRs | Simulator build and screenshots |
 | TestFlight | by hand | signs and uploads to TestFlight |
 
 ```bash
-swift test   # the HintsCore package, on Linux
+swift test                 # the HintsCore package, on Linux
+cd proxy && npm test       # the server, with Node 22.6 or newer
 ```
 
 [Claude](https://claude.ai), Anthropic's AI assistant, is used to assist in the development of this project.
