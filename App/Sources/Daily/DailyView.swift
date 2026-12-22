@@ -198,6 +198,7 @@ struct DecadePicker: View {
 struct DailyRevealedCard: View {
     let daily: DailyCard
     let guess: DailyGuess?
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(AppModel.self) private var app
 
     var body: some View {
@@ -205,7 +206,8 @@ struct DailyRevealedCard: View {
             VStack(spacing: 14) {
                 MysteryCoverView(card: daily.card, isRevealed: true, player: app.player, onReveal: {})
                     .frame(height: 160)
-                HStack(spacing: 10) {
+                let marks = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 10)) : AnyLayout(HStackLayout(spacing: 10))
+                marks {
                     mark("the " + ClueBuilder.decade(daily.decade), isRight: guess?.decadeRight == true)
                     mark(daily.genre, isRight: guess?.genreRight == true)
                 }

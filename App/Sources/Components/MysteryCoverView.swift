@@ -43,7 +43,7 @@ struct MysteryCoverView: View {
                 }
             }
             .overlay(alignment: .bottom) {
-                PreviewControls(player: player)
+                PreviewControls(player: player, look: isRevealed ? .onCover : .onMystery)
                     .padding(12)
                     .background(alignment: .bottom) {
                         // Keeps the white controls readable on a light sleeve.
@@ -90,8 +90,9 @@ struct MysteryCoverView: View {
     }
 
     private func side(angle: Double, @ViewBuilder content: () -> some View) -> some View {
-        content()
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        // An overlay, so a square picture can't make the cover taller than it is.
+        Color.clear
+            .overlay { content() }
             .clipShape(.rect(cornerRadius: 24, style: .continuous))
             .rotation3DEffect(.degrees(reduceMotion ? 0 : angle), axis: (x: 0, y: 1, z: 0), perspective: 0.4)
     }

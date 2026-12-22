@@ -2,12 +2,18 @@ import SwiftUI
 
 /// Play button and progress bar.
 struct PreviewControls: View {
-    enum Look { case onCover, onPanel }
+    enum Look { case onCover, onMystery, onPanel }
 
     let player: AudioPreviewPlayer
     var look = Look.onCover
 
-    private var track: Color { look == .onCover ? .white : .primary }
+    private var track: Color {
+        switch look {
+        case .onCover: .white
+        case .onMystery: .mysteryGlyph
+        case .onPanel: .primary
+        }
+    }
 
     var body: some View {
         HStack(spacing: 10) {
@@ -17,7 +23,7 @@ struct PreviewControls: View {
                     .foregroundStyle(.black)
                     .frame(width: 44, height: 44)
                     .background(.white, in: .circle)
-                    .shadow(color: .black.opacity(look == .onPanel ? 0.12 : 0), radius: 4, y: 1)
+                    .shadow(color: .black.opacity(look == .onCover ? 0 : 0.12), radius: 4, y: 1)
             }
             .buttonStyle(.plain)
             .accessibilityLabel(player.isPlaying ? "Pause preview" : "Play preview")
