@@ -67,6 +67,8 @@ jobs:
       # Development profile, which Apple only issues once the team has a
       # registered device. The export below signs for the App Store instead.
       - name: Archive (unsigned)
+        env:
+          HINTS_PROXY_URL: ${{ secrets.HINTS_PROXY_URL }}
         run: >
           xcodebuild -project App/Hints.xcodeproj -scheme Hints
           -configuration Release
@@ -76,6 +78,7 @@ jobs:
           CODE_SIGNING_ALLOWED=NO
           CODE_SIGNING_REQUIRED=NO
           CURRENT_PROJECT_VERSION="$BUILD_NUMBER"
+          HINTS_PROXY_URL="$HINTS_PROXY_URL"
           archive
 
       # An unsigned archive carries no entitlements, and the export keeps only what the archived app

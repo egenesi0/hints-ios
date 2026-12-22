@@ -10,7 +10,7 @@ The full specification is in [`docs/spec.md`](docs/spec.md).
 2. [App Store Connect](https://appstoreconnect.apple.com/apps): create the app with that bundle ID.
 3. Add the repository secrets `APPLE_TEAM_ID`, `ASC_KEY_ID`, `ASC_ISSUER_ID` and `ASC_KEY_P8` (the same values as sudoku-ios).
 4. Actions → **TestFlight** → Run workflow.
-5. Deploy the server in [`proxy/`](proxy/README.md) and put its address in `HINTS_PROXY_URL` in `App/project.yml`. Until then the app plays the 20 songs in `App/Resources/demo_cards.json`.
+5. Deploy the server in [`proxy/`](proxy/README.md) and save its address as the repository secret `HINTS_PROXY_URL`. Until then the app plays the 20 songs in `App/Resources/demo_cards.json`.
 
 ## Development
 

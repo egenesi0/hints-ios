@@ -5,7 +5,7 @@ compatibility_date = "2026-06-01"
 # npx wrangler kv namespace create CACHE   → paste the id here
 [[kv_namespaces]]
 binding = "CACHE"
-id = "REPLACE_WITH_KV_ID"
+id = "4b583f3c30824e2892e883a30a9eae72"
 
 # 120 requests a minute per IP. A refill of the queue takes about 70.
 [[ratelimits]]

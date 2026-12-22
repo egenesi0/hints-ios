@@ -15,7 +15,7 @@ struct LiveProxyClient: ProxyClient {
     func artistInfo(_ artist: String) async throws -> ArtistInfo { try await get("artist", ["artist": artist]) }
     func topArtists(tag: String) async throws -> [String] { try await get("tag", ["tag": tag]) }
     func links(for appleMusicURL: URL) async throws -> ServiceLinks { try await get("links", ["url": appleMusicURL.absoluteString]) }
-    func daily() async throws -> DailySet { try await get("daily", [:]) }
+    func daily() async throws -> DailyRounds { try await get("daily", [:]) }
 
     private func get<Answer: Decodable>(_ path: String, _ query: [String: String]) async throws -> Answer {
         var url = baseURL.appending(path: "v1/\(path)")

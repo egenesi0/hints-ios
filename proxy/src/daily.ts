@@ -1,4 +1,4 @@
-import { getJSON, HttpError } from "./http.ts";
+import { HttpError } from "./http.ts";
 import { artistInfo, topArtists } from "./lastfm.ts";
 
 /** The mood never names the decade or the genre: those are the questions. */
@@ -21,8 +21,6 @@ export const genres = [
   { name: "Bossa nova", tag: "bossa nova", mood: "Soft steps, sea air, no hurry." },
 ] as const;
 
-export const decades = [1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020];
-
 /** Same day, same numbers: everyone gets the same set. */
 export function random(seed: string): () => number {
   let state = 2_166_136_261;
@@ -44,93 +42,37 @@ function shuffle<T>(items: readonly T[], next: () => number): T[] {
   return result;
 }
 
-/** 4 decades in a row, with the answer in a different place each time. */
-export function decadeOptions(answer: number, next: () => number): number[] {
-  const index = decades.indexOf(answer);
-  const first = Math.max(0, Math.min(decades.length - 4, index - Math.floor(next() * 4)));
-  return decades.slice(first, first + 4);
-}
-
-/** Reissues carry the wrong year, which would make the right guess wrong. */
-const reissue = /remaster|deluxe|anniversary|greatest|best of|collection|essential|anthology|live|remix|edition|soundtrack|hits/i;
-const simple = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
-
-async function findSong(title: string, artist: string) {
-  const url = new URL("https://itunes.apple.com/search");
-  url.search = new URLSearchParams({ term: `${artist} ${title}`, entity: "song", limit: "15", country: "US" }).toString();
-  const data = await getJSON(url);
-  return (data.results as any[])
-    .filter((song) => song.previewUrl && song.releaseDate && simple(song.artistName) === simple(artist))
-    .filter((song) => simple(song.trackName).startsWith(simple(title)) && !reissue.test(`${song.trackName} ${song.collectionName}`))
-    .sort((a, b) => String(a.releaseDate).localeCompare(String(b.releaseDate)))[0];
-}
-
 type Genre = (typeof genres)[number];
 
-async function pick(genre: Genre, usedDecades: Set<number>, next: () => number, key: string) {
-  // A free Worker may make 50 requests per call. This is at most 7 per genre.
-  const artists = shuffle((await topArtists(genre.tag, key)).slice(0, 30), next).slice(0, 2);
-  let spare = null;
-  for (const name of artists) {
-    try {
-      const info = await artistInfo(name, key);
-      const title = info.topTracks[Math.floor(next() * Math.min(3, info.topTracks.length))];
-      const song = title ? await findSong(title, info.name) : undefined;
-      if (!song) continue;
-      const year = Number(String(song.releaseDate).slice(0, 4));
-      const decade = Math.floor(year / 10) * 10;
-      if (!decades.includes(decade)) continue;
-      const found = { info, song, year, decade };
-      if (!usedDecades.has(decade)) return found;
-      spare ??= found;
-    } catch {
-      // This artist failed. The next one may not.
-    }
-  }
-  return spare;
+async function round(genre: Genre, next: () => number, key: string) {
+  // Every random number is drawn before the first request, so a failure can't change the other rounds.
+  const order = shuffle([...Array(30).keys()], next);
+  const track = next();
+  const decadeOffset = Math.floor(next() * 4);
+  const others = shuffle(genres.filter((other) => other !== genre), next).slice(0, 3);
+  const genreOptions = shuffle([genre, ...others], next).map((option) => option.name);
+
+  const names = await topArtists(genre.tag, key);
+  const artists = order.filter((index) => index < names.length).slice(0, 2).map((index) => names[index]!);
+  const infos = await Promise.all(artists.map((name) => artistInfo(name, key)));
+  const songs = infos.flatMap((info) => {
+    const title = info.topTracks[Math.floor(track * Math.min(3, info.topTracks.length))];
+    return title ? [{ title, artist: info.name, tags: info.tags, listeners: info.listeners }] : [];
+  });
+  return { genre: genre.name, mood: genre.mood, genreOptions, decadeOffset, songs };
 }
 
+/**
+ * The songs of the day, without years, covers or previews: Apple's search refuses Cloudflare's
+ * servers (429), so the app looks them up. It plays the first 5 rounds it can find.
+ * 8 rounds of 5 requests stay under the free plan's 50.
+ */
 export async function buildDaily(day: string, key: string) {
   const next = random(day);
-  const usedDecades = new Set<number>();
-  const cards = [];
-  for (const genre of shuffle(genres, next)) {
-    if (cards.length === 5) break;
-    let found;
-    try {
-      found = await pick(genre, usedDecades, next, key);
-    } catch {
-      continue;
-    }
-    if (!found) continue;
-    usedDecades.add(found.decade);
-    const others = shuffle(genres.filter((other) => other !== genre), next).slice(0, 3);
-    cards.push({
-      card: {
-        id: String(found.song.trackId),
-        title: found.song.trackName,
-        artist: found.song.artistName,
-        artistKey: simple(found.song.artistName).replace(/\s+/g, " ").trim(),
-        album: found.song.collectionName ?? null,
-        releaseYear: found.year,
-        tags: found.info.tags,
-        listeners: found.info.listeners,
-        country: null,
-        artworkURL: String(found.song.artworkUrl100).replace("100x100", "600x600"),
-        previewURL: found.song.previewUrl,
-        appleMusicURL: found.song.trackViewUrl,
-        reasons: [],
-        clues: [genre.mood],
-        source: "daily",
-      },
-      mood: genre.mood,
-      decade: found.decade,
-      genre: genre.name,
-      decadeOptions: decadeOptions(found.decade, next),
-      genreOptions: shuffle([genre, ...others], next).map((option) => option.name),
-    });
-  }
-  // A short set must not be cached for the whole day.
-  if (cards.length < 5) throw new HttpError(503, "today's set isn't ready");
-  return { day, cards };
+  const picks = shuffle(genres, next).slice(0, 8).map((genre) => ({ genre, next: random(`${day} ${genre.name}`) }));
+  const results = await Promise.allSettled(picks.map((pick) => round(pick.genre, pick.next, key)));
+  const rounds = results.flatMap((result) => (result.status === "fulfilled" && result.value.songs.length ? [result.value] : []));
+  // An incomplete list must not be cached: later people would get different songs.
+  if (rounds.length < picks.length) throw new HttpError(503, "today's songs aren't ready");
+  return { day, rounds };
 }

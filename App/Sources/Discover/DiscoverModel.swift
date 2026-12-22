@@ -1,5 +1,6 @@
 import Foundation
 import HintsCore
+import MusicKit
 import Observation
 
 @MainActor
@@ -37,7 +38,9 @@ final class DiscoverModel {
         let mine = generation
         let request = EngineRequest(
             picks: app.store.seeds.map(\.displayName), history: app.store.entries,
-            hiddenGem: app.settings.hiddenGem, mood: mood, queued: queue
+            hiddenGem: app.settings.hiddenGem, mood: mood, queued: queue,
+            // Without Apple Music access, Apple allows only about 20 searches a minute.
+            count: MusicAuthorization.currentStatus == .authorized ? 30 : 12
         )
         do {
             let found = try await cards(for: request)

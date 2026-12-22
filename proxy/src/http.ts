@@ -9,6 +9,6 @@ export class HttpError extends Error {
 export async function getJSON(url: URL): Promise<any> {
   const response = await fetch(url, { signal: AbortSignal.timeout(10_000) });
   if (response.status === 404) throw new HttpError(404, "not found");
-  if (!response.ok) throw new HttpError(502, `upstream answered ${response.status}`);
+  if (!response.ok) throw new HttpError(502, `${url.hostname} answered ${response.status}`);
   return response.json();
 }

@@ -5,6 +5,7 @@ import { HttpError } from "./http.ts";
 
 export interface Env {
   LASTFM_API_KEY: string;
+  ODESLI_API_KEY?: string;
   CACHE: {
     get(key: string): Promise<string | null>;
     put(key: string, value: string, options: { expirationTtl: number }): Promise<void>;
@@ -50,7 +51,7 @@ async function route(request: Request, env: Env): Promise<Response> {
     }
     case "/v1/links": {
       const song = param(url, "url");
-      return cached(env, `links:${song}`, 30 * DAY, () => links(song));
+      return cached(env, `links:${song}`, 30 * DAY, () => links(song, env.ODESLI_API_KEY));
     }
     case "/v1/daily": {
       const day = new Date().toISOString().slice(0, 10);

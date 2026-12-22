@@ -107,3 +107,42 @@ struct CatalogTests {
         #expect(CatalogMatch.best(tracks, title: "Myth", artist: "Beach House") == nil)
     }
 }
+
+struct DailyBuilderTests {
+    private let daily = DailyRounds(day: "2026-12-22", rounds: (0..<8).map { index in
+        .init(genre: "G\(index)", mood: "Hazy.", genreOptions: ["G\(index)", "a", "b", "c"], decadeOffset: index % 4, songs: [
+            .init(title: "First \(index)", artist: "A", tags: ["jazz"], listeners: 5),
+            .init(title: "Second \(index)", artist: "A", tags: [], listeners: nil),
+        ])
+    })
+
+    private func track(_ title: String, _ year: Int, album: String = "Album", artist: String = "A") -> ResolvedTrack {
+        ResolvedTrack(id: "\(title)\(year)", title: title, artist: artist, album: album, releaseYear: year, previewURL: URL(string: "https://a.test/p"))
+    }
+
+    @Test func fiveCardsWithTheAnswerAmongTheOptions() async throws {
+        // Round 0 is only found at its second song, round 1 not at all.
+        let set = try await DailyBuilder.build(daily) { title, _ in
+            title == "First 0" || title.hasSuffix(" 1") ? [] : [self.track(title, 1994)]
+        }
+        #expect(set.cards.map(\.card.title) == ["Second 0", "First 2", "First 3", "First 4", "First 5"])
+        #expect(set.cards.allSatisfy { $0.decade == 1990 && $0.decadeOptions.count == 4 && $0.decadeOptions.contains(1990) })
+    }
+
+    @Test func aFailedSearchIsNotSkipped() async {
+        await #expect(throws: FakeError.self) { try await DailyBuilder.build(daily) { _, _ in throw FakeError() } }
+        await #expect(throws: DailyBuilder.Failure.self) { try await DailyBuilder.build(daily) { _, _ in [] } }
+    }
+
+    @Test func reissuesAndCoversAreIgnored() {
+        let tracks = [track("Song", 1961, album: "Greatest Hits"), track("Song (Live)", 1965), track("Song", 1950, artist: "B"), track("Song", 1984), track("Song", 1979)]
+        #expect(DailyBuilder.original(tracks, title: "song", artist: "a")?.releaseYear == 1979)
+    }
+
+    @Test func decadesAtTheEdges() {
+        for decade in DailyBuilder.decades {
+            for offset in 0..<4 { #expect(DailyBuilder.decadeOptions(decade, offset: offset)?.contains(decade) == true) }
+        }
+        #expect(DailyBuilder.decadeOptions(1920, offset: 0) == nil)
+    }
+}

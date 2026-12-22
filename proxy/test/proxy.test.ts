@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
 import worker, { type Env } from "../src/index.ts";
-import { decadeOptions, decades, random } from "../src/daily.ts";
 
 const realFetch = globalThis.fetch;
 afterEach(() => { globalThis.fetch = realFetch; });
@@ -87,48 +86,35 @@ test("limits by IP", async () => {
 test("links are trimmed, and only Apple addresses are looked up", async () => {
   mock(() => ({ pageUrl: "https://song.link/x", linksByPlatform: { spotify: { url: "https://open.spotify.com/track/1" } } }));
   const apple = encodeURIComponent("https://music.apple.com/us/song/1");
-  assert.deepEqual(await (await get(`/v1/links?url=${apple}`, env())).json(),
+  const e = env({ ODESLI_API_KEY: "odesli-key" });
+  assert.deepEqual(await (await get(`/v1/links?url=${apple}`, e)).json(),
     { page: "https://song.link/x", appleMusic: null, youtubeMusic: null, spotify: "https://open.spotify.com/track/1" });
-  assert.equal((await get(`/v1/links?url=${encodeURIComponent("https://evil.test/?music.apple.com")}`, env())).status, 400);
+  assert.equal((await get(`/v1/links?url=${encodeURIComponent("https://evil.test/?music.apple.com")}`, e)).status, 400);
+  assert.equal((await get(`/v1/links?url=${apple}`, env())).status, 503, "no key, no call");
 });
 
-const itunes = (url: URL) => {
-  const term = url.searchParams.get("term")!;
-  const artist = term.slice(0, term.length / 2 - 2).trim(); // "<artist> <artist> song"
-  const base = { trackId: term.length, trackName: `${artist} song`, artistName: artist, artworkUrl100: "https://a.test/100x100bb.jpg", previewUrl: "https://a.test/p.m4a", trackViewUrl: "https://music.apple.com/x" };
-  return { results: [
-    { ...base, collectionName: "Greatest Hits", releaseDate: "1961-01-01" },
-    { ...base, collectionName: "Album", releaseDate: "1994-05-01" },
-  ] };
-};
-
-test("daily: 5 cards, the same for everyone, answers among the options", async () => {
-  mock((url) => (url.hostname === "itunes.apple.com" ? itunes(url) : lastfm(url)));
+test("daily: 8 rounds, the same for everyone, answers among the options", async () => {
+  mock(lastfm);
   const first = await (await get("/v1/daily", env())).json() as any;
-  const second = await (await get("/v1/daily", env())).json();
-  assert.deepEqual(first, second);
-  assert.equal(first.cards.length, 5);
-  assert.equal(new Set(first.cards.map((item: any) => item.genre)).size, 5);
-  for (const item of first.cards) {
-    assert.equal(item.decade, 1990, "reissues are skipped");
-    assert.equal(item.decadeOptions.length, 4);
-    assert.ok(item.decadeOptions.includes(item.decade));
-    assert.equal(new Set(item.genreOptions).size, 4);
-    assert.ok(item.genreOptions.includes(item.genre));
-    assert.match(item.card.artworkURL, /600x600/);
+  assert.ok(calls.length <= 50, `${calls.length} requests`);
+  assert.deepEqual(first, await (await get("/v1/daily", env())).json());
+  assert.equal(new Set(first.rounds.map((round: any) => round.genre)).size, 8);
+  for (const round of first.rounds) {
+    assert.equal(new Set(round.genreOptions).size, 4);
+    assert.ok(round.genreOptions.includes(round.genre));
+    assert.ok(round.decadeOffset >= 0 && round.decadeOffset < 4);
+    assert.equal(round.songs.length, 2);
   }
 });
 
-test("daily: a short set is an error, and isn't cached", async () => {
-  mock((url) => (url.hostname === "itunes.apple.com" ? { results: [] } : lastfm(url)));
-  assert.equal((await get("/v1/daily", env())).status, 503);
-});
-
-test("decade options always hold the answer", () => {
-  const next = random("x");
-  for (const decade of decades) for (let i = 0; i < 50; i++) {
-    const options = decadeOptions(decade, next);
-    assert.equal(options.length, 4);
-    assert.ok(options.includes(decade));
-  }
+test("daily: an incomplete list is an error, and isn't cached", async () => {
+  let failed = false;
+  mock((url) => {
+    if (failed) return lastfm(url);
+    failed = true;
+    return new Response("", { status: 500 });
+  });
+  const e = env();
+  assert.equal((await get("/v1/daily", e)).status, 503);
+  assert.equal((await get("/v1/daily", e)).status, 200);
 });

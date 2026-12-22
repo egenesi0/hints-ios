@@ -30,7 +30,7 @@ public protocol ProxyClient: Sendable {
     func artistInfo(_ artist: String) async throws -> ArtistInfo
     func topArtists(tag: String) async throws -> [String]
     func links(for appleMusicURL: URL) async throws -> ServiceLinks
-    func daily() async throws -> DailySet
+    func daily() async throws -> DailyRounds
 }
 
 /// A song found in Apple's catalog.

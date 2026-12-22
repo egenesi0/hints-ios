@@ -75,3 +75,80 @@ public enum DailyScore {
         return count
     }
 }
+
+/// What the proxy sends: the songs to look up, and the options to show.
+public struct DailyRounds: Codable, Hashable, Sendable {
+    public struct Song: Codable, Hashable, Sendable {
+        public let title: String
+        public let artist: String
+        public let tags: [String]
+        public let listeners: Int?
+    }
+
+    public struct Round: Codable, Hashable, Sendable {
+        public let genre: String
+        public let mood: String
+        public let genreOptions: [String]
+        public let decadeOffset: Int      // where the right decade sits among the 4
+        public let songs: [Song]          // the first one Apple has is played
+    }
+
+    public let day: String
+    public let rounds: [Round]
+}
+
+/// Turns the rounds into 5 cards. Everyone searches the US catalog, so everyone gets the same ones.
+public enum DailyBuilder {
+    public enum Failure: Error { case notEnoughSongs }
+
+    static let decades = Array(stride(from: 1950, through: 2020, by: 10))
+
+    public static func build(
+        _ daily: DailyRounds, search: (_ title: String, _ artist: String) async throws -> [ResolvedTrack]
+    ) async throws -> DailySet {
+        var cards: [DailyCard] = []
+        for round in daily.rounds where cards.count < 5 {
+            for song in round.songs {
+                // A failed search ends the build: skipping the song would give this player a different game.
+                let found = try await search(song.title, song.artist)
+                guard let track = original(found, title: song.title, artist: song.artist),
+                      let year = track.releaseYear, let options = decadeOptions(year / 10 * 10, offset: round.decadeOffset)
+                else { continue }
+                let card = SongCard(
+                    id: track.id, title: track.title, artist: track.artist, album: track.album, releaseYear: year,
+                    tags: song.tags, listeners: song.listeners, artworkURL: track.artworkURL,
+                    previewURL: track.previewURL, appleMusicURL: track.appleMusicURL, clues: [round.mood], source: .daily
+                )
+                cards.append(DailyCard(
+                    card: card, mood: round.mood, decade: year / 10 * 10, genre: round.genre,
+                    decadeOptions: options, genreOptions: round.genreOptions
+                ))
+                break
+            }
+        }
+        guard cards.count == 5 else { throw Failure.notEnoughSongs }
+        return DailySet(day: daily.day, cards: cards)
+    }
+
+    /// 4 decades in a row that hold the answer.
+    static func decadeOptions(_ answer: Int, offset: Int) -> [Int]? {
+        guard let index = decades.firstIndex(of: answer) else { return nil }
+        let first = max(0, min(decades.count - 4, index - offset))
+        return Array(decades[first..<first + 4])
+    }
+
+    /// The oldest release that isn't a reissue: those carry the wrong year, and would make a right guess wrong.
+    static func original(_ tracks: [ResolvedTrack], title: String, artist: String) -> ResolvedTrack? {
+        let reissues = ["remaster", "deluxe", "anniversary", "greatest", "best of", "collection", "essential",
+                        "anthology", "live", "remix", "edition", "soundtrack", "hits", "version"]
+        return tracks
+            .filter { track in
+                let text = ArtistKey.make("\(track.title) \(track.album ?? "")")
+                return track.previewURL != nil && track.releaseYear != nil
+                    && ArtistKey.make(track.artist) == ArtistKey.make(artist)
+                    && ArtistKey.make(track.title).hasPrefix(ArtistKey.make(title))
+                    && !reissues.contains { text.contains($0) }
+            }
+            .min { ($0.releaseYear ?? 0, $0.id) < ($1.releaseYear ?? 0, $1.id) }
+    }
+}

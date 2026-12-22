@@ -37,7 +37,7 @@ final class DailyModel {
         do {
             let loaded: DailySet
             if !app.isDemo, let proxy = app.proxy {
-                loaded = try await proxy.daily()
+                loaded = try await liveSet(proxy)
             } else {
                 loaded = DailySet(day: DayKey.make(.now), cards: DemoContent.shared.daily)
             }
@@ -91,6 +91,19 @@ final class DailyModel {
         guard app.tab == .daily, !app.showsOnboarding else { return }
         let following = set?.cards.dropFirst(index + 1).first?.card.previewURL
         app.player.load(phase == .done ? nil : current?.card.previewURL, next: following, autoplay: app.settings.autoplay)
+    }
+
+    /// Looked up once a day: it takes 5 to 10 searches, and Apple limits those.
+    private func liveSet(_ proxy: LiveProxyClient) async throws -> DailySet {
+        if let data = UserDefaults.standard.data(forKey: "dailySet"),
+           let saved = try? JSONDecoder().decode(DailySet.self, from: data), saved.day == DayKey.make(.now) {
+            return saved
+        }
+        let set = try await DailyBuilder.build(try await proxy.daily()) { title, artist in
+            try await MusicKitCatalog.search(title: title, artist: artist, country: "US")
+        }
+        UserDefaults.standard.set(try? JSONEncoder().encode(set), forKey: "dailySet")
+        return set
     }
 
     // MARK: Progress, so closing the app doesn't lose the game

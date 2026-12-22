@@ -24,7 +24,7 @@ struct FakeProxy: ProxyClient {
         return tagArtists[tag] ?? []
     }
     func links(for appleMusicURL: URL) async throws -> ServiceLinks { ServiceLinks() }
-    func daily() async throws -> DailySet { DailySet(day: "2026-12-22", cards: []) }
+    func daily() async throws -> DailyRounds { DailyRounds(day: "2026-12-22", rounds: []) }
 }
 
 struct FakeCatalog: CatalogResolver {

@@ -29,10 +29,14 @@ struct MusicKitCatalog: CatalogResolver {
 
     private func searchITunes(title: String, artist: String) async throws -> ResolvedTrack? {
         let country = Locale.current.region?.identifier ?? "US"
-        guard let url = ITunesSearch.url(title: title, artist: artist, country: country) else { return nil }
+        return CatalogMatch.best(try await Self.search(title: title, artist: artist, country: country), title: title, artist: artist)
+    }
+
+    static func search(title: String, artist: String, country: String) async throws -> [ResolvedTrack] {
+        guard let url = ITunesSearch.url(title: title, artist: artist, country: country) else { return [] }
         let (data, response) = try await URLSession.shared.data(from: url)
-        // Apple allows about 20 searches a minute, then answers 403.
+        // Apple allows about 20 searches a minute, then answers 403 or 429.
         guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
-        return CatalogMatch.best(try ITunesSearch.tracks(from: data), title: title, artist: artist)
+        return try ITunesSearch.tracks(from: data)
     }
 }

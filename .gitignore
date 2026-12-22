@@ -10,3 +10,7 @@ DerivedData/
 App/*.xcodeproj/
 App/Generated/
 build/
+
+# Wrangler (the proxy)
+.wrangler/
+node_modules/
