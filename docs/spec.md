@@ -256,7 +256,7 @@ Rules:
 ### 7.1 Principles
 * **Native first.** Use system components everywhere they exist. Built with Xcode 26, they get the iOS 26 glass look automatically; on iOS 17–18 the same code shows the classic bars and buttons. Never hand-draw a tab bar, navigation bar or segmented control.
 * **No Android patterns:** no pill behind the active tab, no outlined chips, no floating action buttons, no bottom "dock" bar.
-* **Brand shows in only three places:** the accent colour, the coloured full stop after the screen titles on Discover and Daily (`Discover.`), and Hum, the mascot (§7.8). Everything else is system.
+* **Brand shows in only three places:** the accent colour, the coloured full stop after the screen titles (`Discover.`, `Daily Blind.`, `Crate.`), and Hum, the mascot (§7.8). Everything else is system.
 * Support light and dark mode, Dynamic Type and Reduce Motion from day one.
 
 ### 7.2 Colours (`Assets.xcassets`, each with light and dark values)
@@ -327,7 +327,7 @@ Everything else uses semantic system colours:
 | Root | `TabView` with three `Tab`s (iOS 18 API, `.tabItem` on 17), each wrapping a `NavigationStack` |
 | Top-right buttons | `.toolbar { ToolbarItemGroup(placement: .topBarTrailing) { … } }`. They become glass circles on iOS 26 automatically |
 | Screen title with the coloured full stop (Discover, Daily) | A custom `LargeTitleHeader` view at the top of the content: `Text("Discover") + Text(".").foregroundStyle(.tint)`, plus `.navigationTitle("Discover")` and `.toolbarTitleDisplayMode(.inline)` with the inline title hidden. These screens don't scroll, so nothing needs to collapse |
-| Crate title | Standard `.navigationTitle("Crate")` with the large display mode, so it collapses natively when scrolling. No full stop here: system titles can't colour one character, and the native collapse matters more |
+| Crate title | The same `LargeTitleHeader`, inside the list header so it scrolls with the songs. Once it has scrolled away, "Crate" fades in as the inline bar title |
 | Swipe card | `RoundedRectangle(cornerRadius: 34, style: .continuous)` filled with the card colour, 16 pt from the screen edges, 14 pt inner padding. The next card sits behind it, 12 pt lower and 14 pt narrower on each side |
 | Mystery cover | Rounded rectangle, radius 24, 212 pt tall. The "?" is centred. A play button (44 pt, white circle) and a 6 pt capsule progress bar sit along the bottom edge, 12 pt in. A small `Button("Reveal", systemImage: "eye.fill")` with `.buttonStyle(.glass)` sits in the top-right corner |
 | Clue list | A `VStack` styled like an inset-grouped list: radius 16, rows at least 46 pt tall, icon plus text, inset separators |
@@ -371,6 +371,7 @@ Everything else uses semantic system colours:
 
 **Crate** ([artboard](https://claude.ai/artifact/Wrjav6gnv7c8bGAR8NJivQ#artboard-Crate))
 * Toolbar: Export (a `Menu` with the options from the Crate section below), Settings.
+* Title `Crate.`, with Hum (`.idle`, 88 pt) on the right, standing on the filter row.
 * Subtitle: liked count, plus "saved to “hints” in Apple Music" when that export is on.
 * Then the filter row and the inset-grouped list.
 * Tapping a row opens the revealed card as a sheet (`.presentationDetents([.medium, .large])`).
@@ -414,7 +415,7 @@ Hum is the app icon come alive: the note head is her body, the hooked stem is he
 
 | Mood | When | Where |
 |---|---|---|
-| `.idle` | Resting | Artist picker, empty Crate |
+| `.idle` | Resting | Artist picker, Crate |
 | `.wave` | Saying hello | Onboarding welcome |
 | `.listening` | A preview is playing | Discover (resting mood), music app picker |
 | `.curious` | A new clue, or Reveal | Discover, loading |
@@ -426,7 +427,7 @@ Hum is the app icon come alive: the note head is her body, the hooked stem is he
 
 **On Discover** she sits on the top right edge of the card at 88 pt, with `showsShadow: false`. Use one `HumReactor(resting: .listening)`. Set `resting` to `.idle` while the preview is paused, and call `react(_:)` on swipes, clues and Reveal. She never covers a control, never blocks a touch and never delays the next card.
 
-**Elsewhere** she is larger: about 270 pt on the welcome screen, 200–240 pt on result, empty and error screens. Show one Hum per screen, and none on the revealed card, in Settings or in lists.
+**Elsewhere** she is larger: about 270 pt on the welcome screen, 200–240 pt on result, empty and error screens. Show one Hum per screen, and none on the revealed card, in Settings or in list rows. **On the Crate** she stands on the filter row beside the title, at 88 pt, and scrolls away with it.
 
 **Voice:** short, warm and a little forgetful. She speaks in the first person only in onboarding. Never guilt-trip people about streaks or time away from the app.
 

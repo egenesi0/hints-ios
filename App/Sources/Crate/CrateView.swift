@@ -10,6 +10,8 @@ struct CrateView: View {
     @State private var hasSaved = PlaylistExporter.hasExported
     @State private var isSaving = false
     @State private var notice: String?
+    /// The big title has scrolled away, so the bar shows the name instead.
+    @State private var isTitleGone = false
 
     private var records: [SwipeRecord] {
         app.store.crate.filter { record in filter.map { record.tags.contains($0) } ?? true }
@@ -26,14 +28,27 @@ struct CrateView: View {
         NavigationStack {
             Group {
                 if app.store.crate.isEmpty {
-                    HumMessage(mood: .idle, title: "Songs you like will land here", message: "Swipe right on a song to keep it.") { EmptyView() }
+                    VStack(spacing: 14) {
+                        LargeTitleHeader(title: "Crate") { EmptyView() }
+                            .padding(.horizontal, 20)
+                        HumMessage(mood: .idle, title: "Songs you like will land here", message: "Swipe right on a song to keep it.") { EmptyView() }
+                    }
                 } else {
                     list
                 }
             }
             .background(Color.screen)
             .navigationTitle("Crate")
+            .toolbarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItem(placement: .principal) {
+                    Text("Crate")
+                        .font(.headline)
+                        .opacity(isTitleGone && !app.store.crate.isEmpty ? 1 : 0)
+                        .animation(.easeInOut(duration: 0.2), value: isTitleGone)
+                        // The big title is the heading VoiceOver reads.
+                        .accessibilityHidden(true)
+                }
                 ToolbarItemGroup(placement: .topBarTrailing) {
                     exportMenu
                     Button("Settings", systemImage: "gearshape") { showsSettings = true }
@@ -51,6 +66,14 @@ struct CrateView: View {
     }
 
     private var list: some View {
+        ScrollViewReader { scroll in
+            songs.onAppear {
+                if Launch.screen == .cratescrolled { scroll.scrollTo(records.last?.id, anchor: .bottom) }
+            }
+        }
+    }
+
+    private var songs: some View {
         List {
             Section {
                 ForEach(records) { record in
@@ -62,11 +85,7 @@ struct CrateView: View {
                 }
             } header: {
                 VStack(alignment: .leading, spacing: 14) {
-                    Text(hasSaved ? "\(app.store.crate.count) liked · saved to “hints” in Apple Music" : "\(app.store.crate.count) liked")
-                        .font(.subheadline)
-                        // Not `.secondary`: a list header is secondary already, and twice is too faint.
-                        .foregroundStyle(Color(.secondaryLabel))
-                        .padding(.horizontal, 4)
+                    header
                     filterRow
                 }
                 .textCase(nil)
@@ -74,8 +93,28 @@ struct CrateView: View {
             }
         }
         .listStyle(.insetGrouped)
+        .contentMargins(.top, 0, for: .scrollContent)
+        .coordinateSpace(.named("crate"))
         .onChange(of: app.store.crate.count) {
             if let filter, !filters.contains(filter) { self.filter = nil }
+        }
+    }
+
+    private var header: some View {
+        LargeTitleHeader(title: "Crate") {
+            Text(hasSaved ? "\(app.store.crate.count) liked · saved to “hints” in Apple Music" : "\(app.store.crate.count) liked")
+                // Not `.secondary`: a list header is secondary already, and twice is too faint.
+                .foregroundStyle(Color(.secondaryLabel))
+        }
+        // A list header is grey unless told otherwise.
+        .foregroundStyle(Color(.label))
+        .onGeometryChange(for: Bool.self) { $0.frame(in: .named("crate")).maxY < 0 } action: { isTitleGone = $0 }
+        .padding(.leading, 4)
+        .padding(.trailing, 112) // Hum's place
+        .overlay(alignment: .bottomTrailing) {
+            // Her feet are at 206 of her 220-point grid. This stands her on the filter buttons, 14 points below.
+            HumView(mood: .idle, size: 88, showsShadow: false)
+                .offset(x: -24, y: 14 + 88 * 14 / 220)
         }
     }
 

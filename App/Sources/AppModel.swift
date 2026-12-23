@@ -58,7 +58,7 @@ final class AppModel {
         daily = DailyModel(app: self)
         switch Launch.screen {
         case .daily, .dailyreveal, .dailydone: tab = .daily
-        case .crate, .settings: tab = .crate
+        case .crate, .cratescrolled, .settings: tab = .crate
         default: break
         }
     }

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// "Discover." with the full stop in the accent colour, for screens that don't scroll away.
+/// "Discover." with the full stop in the accent colour, at the top of the three tabs.
 struct LargeTitleHeader<Subtitle: View>: View {
     let title: String
     @ViewBuilder var subtitle: Subtitle
