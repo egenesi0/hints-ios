@@ -12,6 +12,16 @@ app="$1"
 out="$2"
 bundle_id="com.egenesio.hints"
 mkdir -p "$out"
+here="$(cd "$(dirname "$0")" && pwd)"
+blank=()
+
+# $1: png. True while the app still shows its empty launch screen.
+is_blank() {
+  local bmp
+  bmp="$(mktemp -d)/shot.bmp"
+  sips -s format bmp "$1" --out "$bmp" >/dev/null
+  python3 "$here/is_blank.py" "$bmp"
+}
 
 # Newest iOS runtime, and a simulator for a device type on it (created if missing).
 runtime=$(xcrun simctl list runtimes available -j | python3 -c '
@@ -57,8 +67,15 @@ shoot() {
       # shellcheck disable=SC2086
       xcrun simctl launch "$udid" "$bundle_id" $args >/dev/null
       sleep "${SHOT_WAIT:-4}"
-      xcrun simctl io "$udid" screenshot "$out/$label-$appearance-$name.png" >/dev/null
-      echo "$out/$label-$appearance-$name.png"
+      local file="$out/$label-$appearance-$name.png" tries=0
+      xcrun simctl io "$udid" screenshot "$file" >/dev/null
+      # A slow simulator can need much longer than the wait above.
+      while is_blank "$file" && [ "$tries" -lt 8 ]; do
+        tries=$((tries + 1)); sleep 5
+        xcrun simctl io "$udid" screenshot "$file" >/dev/null
+      done
+      if is_blank "$file"; then blank+=("$file"); fi
+      echo "$file (extra waits: $tries)"
     done
   done
   xcrun simctl shutdown "$udid" || true
@@ -89,3 +106,8 @@ small=$(simulator 'iPhone SE.*' || true)
 shoot "$small" small large dark "${shots[@]}"
 # Largest accessibility text size.
 shoot "$(simulator 'iPhone \d+ Pro')" a11y-text accessibility-extra-extra-extra-large dark "${shots[@]}"
+
+if [ "${#blank[@]}" -gt 0 ]; then
+  echo "::error::Still blank after 40 more seconds: ${blank[*]}"
+  exit 1
+fi
