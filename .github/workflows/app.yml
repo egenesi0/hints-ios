@@ -17,7 +17,7 @@ jobs:
     name: Simulator build + screenshots (${{ matrix.set }})
     # The Intel image has the same Xcode as macos-latest, whose Apple silicon queue can drop jobs.
     runs-on: macos-26-intel
-    timeout-minutes: 60
+    timeout-minutes: 80
     strategy:
       fail-fast: false
       matrix:
@@ -41,7 +41,7 @@ jobs:
           build
 
       - name: Screenshots
-        timeout-minutes: 40 # less than the job's, so the log and pictures survive a timeout
+        timeout-minutes: 60 # less than the job's, so the log and pictures survive a timeout
         env:
           SHOT_WAIT: 8 # seconds: Intel simulators are slow
         run: scripts/screenshots.sh build/Build/Products/Debug-iphonesimulator/Hints.app screenshots ${{ matrix.set }}

@@ -22,6 +22,28 @@ missing=()
 # Runs a command, killing it after $1 seconds: simctl can hang for good on a slow Mac.
 limit() { perl -e 'alarm shift; exec @ARGV or die "$!\n"' "$@"; }
 
+# Setup commands: three tries of up to 3 minutes each.
+patiently() {
+  local try
+  for try in 1 2 3; do
+    if limit 180 "$@"; then return 0; fi
+    log "try $try failed: ${*:1:4}"
+    sleep 10
+  done
+  return 1
+}
+
+# Right after booting, a simulator keeps the Mac busy for minutes and everything crawls.
+settle() {
+  local try load
+  for try in $(seq 30); do
+    load=$(uptime | sed -E 's/.*load averages?: *([0-9]+).*/\1/')
+    if [ "$load" -lt "${MAX_LOAD:-12}" ]; then break; fi
+    sleep 10
+  done
+  log "settled (load $load)"
+}
+
 log() { echo "$(date -u +%H:%M:%S) $*"; }
 
 # $1: png. True while the app still shows its empty launch screen.
@@ -69,21 +91,23 @@ shoot() {
   limit 60 xcrun simctl boot "$udid" 2>/dev/null || true
   limit 600 xcrun simctl bootstatus "$udid" -b >/dev/null
   log "booted"
-  limit 60 xcrun simctl status_bar "$udid" override --time "9:41" --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4
-  limit 60 xcrun simctl ui "$udid" content_size "$size"
-  limit 300 xcrun simctl install "$udid" "$app"
+  settle
+  patiently xcrun simctl status_bar "$udid" override --time "9:41" --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4
+  patiently xcrun simctl ui "$udid" content_size "$size"
+  patiently xcrun simctl install "$udid" "$app"
   # The first launch on a fresh simulator can take longer than the wait below.
-  limit 120 xcrun simctl launch "$udid" "$bundle_id" >/dev/null || log "first launch timed out or failed"
+  patiently xcrun simctl launch "$udid" "$bundle_id" >/dev/null
   sleep 10
+  settle
   for appearance in $appearances; do
-    limit 60 xcrun simctl ui "$udid" appearance "$appearance"
+    patiently xcrun simctl ui "$udid" appearance "$appearance"
     for shot in "$@"; do
       local name="${shot%%|*}" args="${shot#*|}"
       local file="$out/$label-$appearance-$name.png" tries=0
       limit 30 xcrun simctl terminate "$udid" "$bundle_id" 2>/dev/null || true
       # shellcheck disable=SC2086
-      if ! limit 60 xcrun simctl launch "$udid" "$bundle_id" $args >/dev/null &&
-        ! limit 60 xcrun simctl launch "$udid" "$bundle_id" $args >/dev/null; then
+      if ! limit 120 xcrun simctl launch "$udid" "$bundle_id" $args >/dev/null &&
+        ! limit 120 xcrun simctl launch "$udid" "$bundle_id" $args >/dev/null; then
         log "$name: the app didn't launch"
         missing+=("$file")
         continue
