@@ -14,10 +14,14 @@ concurrency:
 
 jobs:
   build:
-    name: Simulator build + screenshots
+    name: Simulator build + screenshots (${{ matrix.set }})
     # The Intel image has the same Xcode as macos-latest, whose Apple silicon queue can drop jobs.
     runs-on: macos-26-intel
-    timeout-minutes: 90
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        set: [pro-light, pro-dark, small, a11y-text]
     steps:
       - uses: actions/checkout@v4
 
@@ -37,17 +41,28 @@ jobs:
           build
 
       - name: Screenshots
+        timeout-minutes: 40 # less than the job's, so the log and pictures survive a timeout
         env:
           SHOT_WAIT: 8 # seconds: Intel simulators are slow
-        run: scripts/screenshots.sh build/Build/Products/Debug-iphonesimulator/Hints.app screenshots
+        run: scripts/screenshots.sh build/Build/Products/Debug-iphonesimulator/Hints.app screenshots ${{ matrix.set }}
 
       - uses: actions/upload-artifact@v4
         if: success() || failure()
         with:
-          name: screenshots
+          name: screenshots-${{ matrix.set }}
           path: screenshots/*.png
 
+  collect:
+    name: Collect screenshots
+    needs: build
+    if: success() || failure()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/upload-artifact/merge@v4
+        with:
+          name: screenshots
+          pattern: screenshots-*
+          delete-merged: true
+
       - name: Summary
-        run: |
-          echo "Screenshots: download the **screenshots** artifact of this run." >> "$GITHUB_STEP_SUMMARY"
-          ls screenshots | sed 's/^/- /' >> "$GITHUB_STEP_SUMMARY"
+        run: echo "Screenshots are in the **screenshots** artifact of this run." >> "$GITHUB_STEP_SUMMARY"

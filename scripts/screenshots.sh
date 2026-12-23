@@ -2,7 +2,9 @@
 # Takes screenshots of the app in the iOS Simulator, in light and dark mode.
 # Runs on macOS (CI: .github/workflows/app.yml).
 #
-#   scripts/screenshots.sh build/Build/Products/Debug-iphonesimulator/Hints.app screenshots
+#   scripts/screenshots.sh build/Build/Products/Debug-iphonesimulator/Hints.app screenshots [set]
+#
+# The set is pro-light, pro-dark, small or a11y-text. Without one, it takes them all.
 #
 # The app reads launch arguments to open each screen with fixed data, so the
 # pictures are the same on every run. Add one line to "shots" per new screen.
@@ -10,17 +12,30 @@ set -euo pipefail
 
 app="$1"
 out="$2"
+set="${3:-all}"
 bundle_id="com.egenesio.hints"
 mkdir -p "$out"
+scratch="$(mktemp -d)"
 here="$(cd "$(dirname "$0")" && pwd)"
-blank=()
+missing=()
+
+# Runs a command, killing it after $1 seconds: simctl can hang for good on a slow Mac.
+limit() { perl -e 'alarm shift; exec @ARGV or die "$!\n"' "$@"; }
+
+log() { echo "$(date -u +%H:%M:%S) $*"; }
 
 # $1: png. True while the app still shows its empty launch screen.
 is_blank() {
-  local bmp
-  bmp="$(mktemp -d)/shot.bmp"
+  local bmp="$scratch/shot.bmp"
+  [ -s "$1" ] || return 0 # the screenshot itself timed out
   sips -s format bmp "$1" --out "$bmp" >/dev/null
   python3 "$here/is_blank.py" "$bmp"
+}
+
+# $1 udid, $2 file
+capture() {
+  rm -f "$2"
+  limit 60 xcrun simctl io "$1" screenshot "$2" >/dev/null || log "screenshot timed out or failed"
 }
 
 # Newest iOS runtime, and a simulator for a device type on it (created if missing).
@@ -50,35 +65,46 @@ for t in sorted(data["devicetypes"], key=lambda t: t["name"], reverse=True):
 # $1 udid, $2 label, $3 content size, $4 appearances, $5... shots ("name|args")
 shoot() {
   local udid="$1" label="$2" size="$3" appearances="$4"; shift 4
-  echo "== $label: $(xcrun simctl list devices | grep "$udid")"
-  xcrun simctl boot "$udid" 2>/dev/null || true
-  xcrun simctl bootstatus "$udid" -b >/dev/null
-  xcrun simctl status_bar "$udid" override --time "9:41" --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4
-  xcrun simctl ui "$udid" content_size "$size"
-  xcrun simctl install "$udid" "$app"
+  log "== $label: $(xcrun simctl list devices | grep "$udid")"
+  limit 60 xcrun simctl boot "$udid" 2>/dev/null || true
+  limit 600 xcrun simctl bootstatus "$udid" -b >/dev/null
+  log "booted"
+  limit 60 xcrun simctl status_bar "$udid" override --time "9:41" --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4
+  limit 60 xcrun simctl ui "$udid" content_size "$size"
+  limit 300 xcrun simctl install "$udid" "$app"
   # The first launch on a fresh simulator can take longer than the wait below.
-  xcrun simctl launch "$udid" "$bundle_id" >/dev/null
+  limit 120 xcrun simctl launch "$udid" "$bundle_id" >/dev/null || log "first launch timed out or failed"
   sleep 10
   for appearance in $appearances; do
-    xcrun simctl ui "$udid" appearance "$appearance"
+    limit 60 xcrun simctl ui "$udid" appearance "$appearance"
     for shot in "$@"; do
       local name="${shot%%|*}" args="${shot#*|}"
-      xcrun simctl terminate "$udid" "$bundle_id" 2>/dev/null || true
-      # shellcheck disable=SC2086
-      xcrun simctl launch "$udid" "$bundle_id" $args >/dev/null
-      sleep "${SHOT_WAIT:-4}"
       local file="$out/$label-$appearance-$name.png" tries=0
-      xcrun simctl io "$udid" screenshot "$file" >/dev/null
+      limit 30 xcrun simctl terminate "$udid" "$bundle_id" 2>/dev/null || true
+      # shellcheck disable=SC2086
+      if ! limit 60 xcrun simctl launch "$udid" "$bundle_id" $args >/dev/null &&
+        ! limit 60 xcrun simctl launch "$udid" "$bundle_id" $args >/dev/null; then
+        log "$name: the app didn't launch"
+        missing+=("$file")
+        continue
+      fi
+      sleep "${SHOT_WAIT:-4}"
+      capture "$udid" "$file"
       # A slow simulator can need much longer than the wait above.
       while is_blank "$file" && [ "$tries" -lt 8 ]; do
         tries=$((tries + 1)); sleep 5
-        xcrun simctl io "$udid" screenshot "$file" >/dev/null
+        capture "$udid" "$file"
       done
-      if is_blank "$file"; then blank+=("$file"); fi
-      echo "$file (extra waits: $tries)"
+      if is_blank "$file"; then
+        missing+=("$file")
+      elif [ "$tries" -gt 0 ]; then
+        sleep 5 # it has only just appeared: let it settle
+        capture "$udid" "$file"
+      fi
+      log "$file (extra waits: $tries)"
     done
   done
-  xcrun simctl shutdown "$udid" || true
+  limit 60 xcrun simctl shutdown "$udid" || true
 }
 
 shots=(
@@ -98,16 +124,23 @@ shots=(
   "14-hum|-demo YES -screen hum"
 )
 
-# The main set on a 6.3" Pro, light and dark.
-shoot "$(simulator 'iPhone \d+ Pro')" pro large "light dark" "${shots[@]}"
-# Smallest screen.
-small=$(simulator 'iPhone SE.*' || true)
-[ -n "$small" ] || small=$(simulator 'iPhone \d+e')
-shoot "$small" small large dark "${shots[@]}"
-# Largest accessibility text size.
-shoot "$(simulator 'iPhone \d+ Pro')" a11y-text accessibility-extra-extra-extra-large dark "${shots[@]}"
+wants() { [ "$set" = all ] || [ "$set" = "$1" ]; }
 
-if [ "${#blank[@]}" -gt 0 ]; then
-  echo "::error::Still blank after 40 more seconds: ${blank[*]}"
+# The main set on a 6.3" Pro, light and dark.
+if wants pro-light; then shoot "$(simulator 'iPhone \d+ Pro')" pro large light "${shots[@]}"; fi
+if wants pro-dark; then shoot "$(simulator 'iPhone \d+ Pro')" pro large dark "${shots[@]}"; fi
+# Smallest screen.
+if wants small; then
+  small=$(simulator 'iPhone SE.*' || true)
+  [ -n "$small" ] || small=$(simulator 'iPhone \d+e')
+  shoot "$small" small large dark "${shots[@]}"
+fi
+# Largest accessibility text size.
+if wants a11y-text; then
+  shoot "$(simulator 'iPhone \d+ Pro')" a11y-text accessibility-extra-extra-extra-large dark "${shots[@]}"
+fi
+
+if [ "${#missing[@]}" -gt 0 ]; then
+  echo "::error::Blank after 40 more seconds, or not launched: ${missing[*]}"
   exit 1
 fi

@@ -18,7 +18,8 @@ jobs:
 
   macos:
     name: Core tests (macOS)
-    runs-on: macos-latest
+    # Apple silicon runners (macos-latest) are often dropped for lack of capacity.
+    runs-on: macos-26-intel
     steps:
       - uses: actions/checkout@v4
       - run: swift --version
