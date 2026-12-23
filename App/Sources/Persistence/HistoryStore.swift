@@ -96,7 +96,7 @@ final class HistoryStore {
         result.correctGenres = guesses.count { $0.genreRight }
         context.insert(result)
         dailyResults.insert(result, at: 0)
-        result.shareText = DailyScore.shareText(day: day, guesses: guesses, streak: streak)
+        result.shareText = DailyScore.localizedShareText(day: day, guesses: guesses, streak: streak)
         save()
     }
 

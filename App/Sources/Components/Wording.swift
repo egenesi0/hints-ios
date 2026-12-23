@@ -47,6 +47,12 @@ extension Reason {
     }
 }
 
+extension DailyScore {
+    static func localizedShareText(day: String, guesses: [DailyGuess], streak: Int) -> String {
+        shareText(day: day, guesses: guesses, streak: streak > 1 ? String(localized: "\(streak) days") : nil)
+    }
+}
+
 enum Decade {
     /// "1990s". Italian writes "anni '90" but "anni 2010", so the two centuries have their own texts.
     static func name(_ decade: Int) -> String {

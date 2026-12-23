@@ -26,10 +26,7 @@ final class DailyModel {
     var canLockIn: Bool { decade != nil && genre != nil }
 
     var shareText: String {
-        let streak = app.store.streak
-        return DailyScore.shareText(
-            day: set?.day ?? DayKey.make(.now), guesses: guesses, streak: streak > 1 ? String(localized: "\(streak) days") : nil
-        )
+        DailyScore.localizedShareText(day: set?.day ?? DayKey.make(.now), guesses: guesses, streak: app.store.streak)
     }
 
     func load() async {
