@@ -67,8 +67,11 @@ struct CrateView: View {
 
     private var list: some View {
         ScrollViewReader { scroll in
-            songs.onAppear {
-                if Launch.screen == .cratescrolled { scroll.scrollTo(records.last?.id, anchor: .bottom) }
+            songs.task {
+                guard Launch.screen == .cratescrolled, let last = records.last else { return }
+                // The list can't scroll until it has been laid out.
+                try? await Task.sleep(for: .seconds(1))
+                scroll.scrollTo(last.id, anchor: .bottom)
             }
         }
     }
