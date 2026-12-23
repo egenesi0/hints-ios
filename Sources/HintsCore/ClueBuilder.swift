@@ -1,28 +1,43 @@
 import Foundation
 
+/// What a clue says, without the words: the app writes it in the user's language.
+public enum Clue: Codable, Hashable, Sendable {
+    case vibe(tags: [String], decade: Int?)
+    case similar(artist: String, isLiked: Bool)
+    case fewerListeners(than: Int)
+    case millionsOfListeners(Int)
+    case country(String)
+    /// For a card with hardly any data.
+    case mystery
+}
+
+/// Why a song was picked, without the words.
+public enum Reason: Hashable, Sendable {
+    case daily, mood, taste
+    case exploration(tag: String?)
+    case artists([String], areLiked: Bool) // 1 or 2 names
+}
+
 /// Turns music data into short clues that never give away the artist or the title.
 public enum ClueBuilder {
     /// - Parameter likedArtists: keys of artists the user liked. Other reasons are onboarding picks.
-    public static func clues(for card: SongCard, likedArtists: Set<String>) -> [String] {
+    public static func clues(for card: SongCard, likedArtists: Set<String>) -> [Clue] {
         let clues = [vibe(card), connection(card, likedArtists: likedArtists), scale(card)]
             .compactMap(\.self)
             .filter { !givesAway($0, card) }
         // Every card needs something to show, even when its data is thin.
-        return clues.isEmpty ? ["A complete mystery: trust your ears"] : clues
+        return clues.isEmpty ? [.mystery] : clues
     }
 
-    /// "Because you liked Khruangbin and Men I Trust"
-    public static func why(_ card: SongCard, likedArtists: Set<String>) -> String {
+    public static func why(_ card: SongCard, likedArtists: Set<String>) -> Reason {
         switch card.source {
-        case .daily: return "Today's Daily Blind, the same for everyone"
-        case .mood: return "From the mood you picked"
-        case .exploration:
-            return card.tags.first.map { "Something new in \($0)" } ?? "Something new"
+        case .daily: return .daily
+        case .mood: return .mood
+        case .exploration: return .exploration(tag: card.tags.first)
         case .similar:
-            let names = card.reasons.prefix(2)
-            guard !names.isEmpty else { return "Picked for your taste" }
-            let verb = names.allSatisfy { likedArtists.contains(ArtistKey.make($0)) } ? "liked" : "picked"
-            return "Because you \(verb) " + names.joined(separator: " and ")
+            let names = Array(card.reasons.prefix(2))
+            guard !names.isEmpty else { return .taste }
+            return .artists(names, areLiked: names.allSatisfy { likedArtists.contains(ArtistKey.make($0)) })
         }
     }
 
@@ -37,37 +52,39 @@ public enum ClueBuilder {
 
     // MARK: The three clues
 
-    private static func vibe(_ card: SongCard) -> String? {
-        var parts = Array(safeTags(card.tags, artist: card.artist).prefix(2))
-        if let first = parts.first { parts[0] = first.prefix(1).uppercased() + first.dropFirst() }
-        if let year = card.releaseYear { parts.append(decade(year)) }
-        return parts.isEmpty ? nil : parts.joined(separator: " · ")
+    private static func vibe(_ card: SongCard) -> Clue? {
+        let tags = Array(safeTags(card.tags, artist: card.artist).prefix(2))
+        let decade = card.releaseYear.map { $0 / 10 * 10 }
+        return tags.isEmpty && decade == nil ? nil : .vibe(tags: tags, decade: decade)
     }
 
-    private static func connection(_ card: SongCard, likedArtists: Set<String>) -> String? {
+    private static func connection(_ card: SongCard, likedArtists: Set<String>) -> Clue? {
         guard card.source == .similar, let name = card.reasons.first else { return nil }
-        return likedArtists.contains(ArtistKey.make(name))
-            ? "Similar to \(name), which you liked"
-            : "Similar to \(name), one of your picks"
+        return .similar(artist: name, isLiked: likedArtists.contains(ArtistKey.make(name)))
     }
 
-    private static func scale(_ card: SongCard) -> String? {
+    private static func scale(_ card: SongCard) -> Clue? {
         if let listeners = card.listeners, listeners > 0 {
             switch listeners {
-            case ..<50_000: return "A hidden gem: under 50k listeners"
-            case ..<250_000: return "Still a secret: under 250k listeners"
-            case 2_000_000...: return "A fan favourite: \(listeners / 1_000_000)M+ listeners"
+            case ..<50_000: return .fewerListeners(than: 50_000)
+            case ..<250_000: return .fewerListeners(than: 250_000)
+            case 2_000_000...: return .millionsOfListeners(listeners / 1_000_000)
             default: break
             }
         }
-        return card.country.map { "From \($0)" }
+        return card.country.map(Clue.country)
     }
 
-    public static func decade(_ year: Int) -> String { "\(year / 10 * 10)s" }
-
     /// Very short names ("U2", "Air") are matched as whole words, so they don't hide every clue.
-    private static func givesAway(_ clue: String, _ card: SongCard) -> Bool {
-        let words = " " + ArtistKey.make(clue).map { $0.isLetter || $0.isNumber ? String($0) : " " }.joined() + " "
+    /// Only the data can give a song away: the words around it are the same on every card.
+    private static func givesAway(_ clue: Clue, _ card: SongCard) -> Bool {
+        let data = switch clue {
+        case .vibe(let tags, let decade): (tags + [decade.map { "\($0)s" } ?? ""]).joined(separator: " · ")
+        case .similar(let artist, _): artist
+        case .country(let name): name
+        case .fewerListeners, .millionsOfListeners, .mystery: ""
+        }
+        let words = " " + ArtistKey.make(data).map { $0.isLetter || $0.isNumber ? String($0) : " " }.joined() + " "
         return [card.artistKey, ArtistKey.make(card.title)].contains { !$0.isEmpty && words.contains(" \($0) ") }
     }
 }

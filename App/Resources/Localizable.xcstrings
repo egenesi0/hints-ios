@@ -1,0 +1,2280 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@, you were right" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, risposta giusta"
+          }
+        }
+      }
+    },
+    "%@, you were wrong" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, risposta sbagliata"
+          }
+        }
+      }
+    },
+    "%@s" : {
+      "comment" : "A decade: 2010 makes 2010s",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "anni %@"
+          }
+        }
+      }
+    },
+    "%lld clues" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld clue"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld clues"
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld indizio"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld indizi"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld days" : {
+      "comment" : "In the shared result, after a flame",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld day"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld days"
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld giorno"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld giorni"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld left today" : {
+      "comment" : "Songs left",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld rimasto oggi"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld rimasti oggi"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld liked" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld brano"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld brani"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld liked · saved to “hints” in Apple Music" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld brano · salvato in “hints” su Apple Music"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld brani · salvati in “hints” su Apple Music"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld of %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld di %2$lld"
+          }
+        }
+      }
+    },
+    "%lld of %lld right" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld giuste su %2$lld"
+          }
+        }
+      }
+    },
+    "%lld of %lld · tap the card for more" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld di %2$lld · tocca per altri"
+          }
+        }
+      }
+    },
+    "%lld out of %lld" : {
+      "comment" : "The score",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld su %2$lld"
+          }
+        }
+      }
+    },
+    "%lld-day streak" : {
+      "comment" : "Days in a row of playing",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld giorno di fila"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld giorni di fila"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "19%@s" : {
+      "comment" : "A decade of the 1900s: 90 makes 1990s",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "anni ’%@"
+          }
+        }
+      }
+    },
+    "A complete mystery: trust your ears" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un mistero totale: fidati delle tue orecchie"
+          }
+        }
+      }
+    },
+    "A fan favourite: %lldM+ listeners" : {
+      "comment" : "Always 2 or more",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Molto amato: più di %lld milioni di ascoltatori"
+          }
+        }
+      }
+    },
+    "A hidden gem: under %lldk listeners" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una perla nascosta: meno di %lld mila ascoltatori"
+          }
+        }
+      }
+    },
+    "About" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informazioni"
+          }
+        }
+      }
+    },
+    "Add %@" : {
+      "comment" : "An artist",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiungi %@"
+          }
+        }
+      }
+    },
+    "Added %lld songs to your “hints” playlist." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Added %lld song to your “hints” playlist."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Added %lld songs to your “hints” playlist."
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld brano aggiunto alla tua playlist “hints”."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld brani aggiunti alla tua playlist “hints”."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "All" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutti"
+          }
+        }
+      }
+    },
+    "Allow hints to use Apple Music in the Settings app, then try again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consenti a hints di usare Apple Music nell’app Impostazioni, poi riprova."
+          }
+        }
+      }
+    },
+    "Any artist" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qualsiasi artista"
+          }
+        }
+      }
+    },
+    "Apple Music" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Music"
+          }
+        }
+      }
+    },
+    "Auto-play previews" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avvia subito le anteprime"
+          }
+        }
+      }
+    },
+    "Because you liked %@" : {
+      "comment" : "An artist",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perché ti piace %@"
+          }
+        }
+      }
+    },
+    "Because you liked %@ and %@" : {
+      "comment" : "Two artists",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perché ti piacciono %1$@ e %2$@"
+          }
+        }
+      }
+    },
+    "Because you picked %@" : {
+      "comment" : "An artist",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perché hai scelto %@"
+          }
+        }
+      }
+    },
+    "Because you picked %@ and %@" : {
+      "comment" : "Two artists",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perché hai scelto %1$@ e %2$@"
+          }
+        }
+      }
+    },
+    "Bright, cold, made of neon." : {
+      "comment" : "From moods.json or the proxy: a description of the music (feminine in Italian: “la musica”)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brillante, fredda, fatta di neon."
+          }
+        }
+      }
+    },
+    "Bright, warm, windows down" : {
+      "comment" : "From moods.json or the proxy: a description of the music (feminine in Italian: “la musica”)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luminosa, calda, finestrini giù"
+          }
+        }
+      }
+    },
+    "Calm, steady, no words" : {
+      "comment" : "From moods.json or the proxy: a description of the music (feminine in Italian: “la musica”)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calma, costante, senza parole"
+          }
+        }
+      }
+    },
+    "Can I use Apple Music?" : {
+      "comment" : "Hum speaks. Hum is a woman: always feminine forms (\"si è addormentata\").",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Posso usare Apple Music?"
+          }
+        }
+      }
+    },
+    "Check your connection. Your Crate still works offline." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controlla la connessione. La tua Raccolta funziona anche offline."
+          }
+        }
+      }
+    },
+    "Clear" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancella"
+          }
+        }
+      }
+    },
+    "Clue" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indizio"
+          }
+        }
+      }
+    },
+    "Clues" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indizi"
+          }
+        }
+      }
+    },
+    "Cold, driving, made of machines." : {
+      "comment" : "From moods.json or the proxy: a description of the music (feminine in Italian: “la musica”)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fredda, incalzante, fatta di macchine."
+          }
+        }
+      }
+    },
+    "Confident, sharp, heavy on the beat." : {
+      "comment" : "From moods.json or the proxy: a description of the music (feminine in Italian: “la musica”)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sicura, tagliente, tutta ritmo."
+          }
+        }
+      }
+    },
+    "Connect Apple Music" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collega Apple Music"
+          }
+        }
+      }
+    },
+    "Continue" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continua"
+          }
+        }
+      }
+    },
+    "Cool, bittersweet, windows down." : {
+      "comment" : "From moods.json or the proxy: a description of the music (feminine in Italian: “la musica”)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fresca, dolceamara, finestrini giù."
+          }
+        }
+      }
+    },
+    "Copy Tracklist" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copia la lista dei brani"
+          }
+        }
+      }
+    },
+    "Crate" : {
+      "comment" : "The songs people liked, like a crate of records",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raccolta"
+          }
+        }
+      }
+    },
+    "Daily" : {
+      "comment" : "Tab name, short for Daily Blind, the name of the game. Not translated.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daily"
+          }
+        }
+      }
+    },
+    "Daily Blind" : {
+      "comment" : "The name of the game. Not translated.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daily Blind"
+          }
+        }
+      }
+    },
+    "Daily Blind · %@" : {
+      "comment" : "A date",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daily Blind · %@"
+          }
+        }
+      }
+    },
+    "Decade" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Decennio"
+          }
+        }
+      }
+    },
+    "Deep Focus" : {
+      "comment" : "From moods.json or the proxy: a description of the music (feminine in Italian: “la musica”)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concentrazione"
+          }
+        }
+      }
+    },
+    "Demo songs" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brani demo"
+          }
+        }
+      }
+    },
+    "Dig for Hidden Gems" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerca perle nascoste"
+          }
+        }
+      }
+    },
+    "Discover" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scopri"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fine"
+          }
+        }
+      }
+    },
+    "Export" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esporta"
+          }
+        }
+      }
+    },
+    "Fast, loud, out of patience." : {
+      "comment" : "From moods.json or the proxy: a description of the music (feminine in Italian: “la musica”)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veloce, rumorosa, senza più pazienza."
+          }
+        }
+      }
+    },
+    "Finding music for you…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerco musica per te…"
+          }
+        }
+      }
+    },
+    "For you" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per te"
+          }
+        }
+      }
+    },
+    "From %@" : {
+      "comment" : "A country",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paese: %@"
+          }
+        }
+      }
+    },
+    "From the mood you picked" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dall’atmosfera che hai scelto"
+          }
+        }
+      }
+    },
+    "Genre" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Genere"
+          }
+        }
+      }
+    },
+    "Get Started" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inizia"
+          }
+        }
+      }
+    },
+    "Glittering, sweaty, made to move." : {
+      "comment" : "From moods.json or the proxy: a description of the music (feminine in Italian: “la musica”)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scintillante, sudata, fatta per ballare."
+          }
+        }
+      }
+    },
+    "Good ears. One more." : {
+      "comment" : "Hum speaks. Hum is a woman: always feminine forms (\"si è addormentata\").",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ottimo orecchio. Ancora uno."
+          }
+        }
+      }
+    },
+    "Haptics" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vibrazione"
+          }
+        }
+      }
+    },
+    "Hazy, floating, half asleep." : {
+      "comment" : "From moods.json or the proxy: a description of the music (feminine in Italian: “la musica”)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sfocata, sospesa, mezza addormentata."
+          }
+        }
+      }
+    },
+    "Heartache" : {
+      "comment" : "From moods.json or the proxy: a description of the music (feminine in Italian: “la musica”)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuore spezzato"
+          }
+        }
+      }
+    },
+    "Hi, I'm Hum. I'll play you a song before I tell you whose it is." : {
+      "comment" : "Hum speaks. Hum is a woman: always feminine forms (\"si è addormentata\").",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ciao, sono Hum. Ti faccio ascoltare un brano prima di dirti di chi è."
+          }
+        }
+      }
+    },
+    "Hidden gems" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perle nascoste"
+          }
+        }
+      }
+    },
+    "Hum" : {
+      "comment" : "Hum is a woman: always feminine forms (\"si è addormentata\").",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hum"
+          }
+        }
+      }
+    },
+    "Hum has run out of songs for today. Wake her up with a different mood." : {
+      "comment" : "Hum is a woman: always feminine forms (\"si è addormentata\").",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per oggi Hum ha finito i brani e si è addormentata. Svegliala con un’altra atmosfera."
+          }
+        }
+      }
+    },
+    "Hum lost the signal" : {
+      "comment" : "Hum is a woman: always feminine forms (\"si è addormentata\").",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hum ha perso il segnale"
+          }
+        }
+      }
+    },
+    "Hum's Moods" : {
+      "comment" : "Hum is a woman: always feminine forms (\"si è addormentata\").",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gli umori di Hum"
+          }
+        }
+      }
+    },
+    "Hum, waving hello" : {
+      "comment" : "Hum is a woman: always feminine forms (\"si è addormentata\").",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hum che saluta"
+          }
+        }
+      }
+    },
+    "I'll find songs in its catalog and save the ones you like to a playlist called “hints”. Without it, everything else still works." : {
+      "comment" : "Hum speaks. Hum is a woman: always feminine forms (\"si è addormentata\").",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cercherò i brani nel suo catalogo e salverò quelli che ti piacciono in una playlist chiamata “hints”. Anche senza, tutto il resto funziona."
+          }
+        }
+      }
+    },
+    "I'll open the songs you like there." : {
+      "comment" : "Hum speaks. Hum is a woman: always feminine forms (\"si è addormentata\").",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aprirò lì i brani che ti piacciono."
+          }
+        }
+      }
+    },
+    "It was %@" : {
+      "comment" : "A genre",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Era %@"
+          }
+        }
+      }
+    },
+    "It was the %@" : {
+      "comment" : "A decade: “Erano gli anni ’90”",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erano gli %@"
+          }
+        }
+      }
+    },
+    "Kitchen Disco" : {
+      "comment" : "From moods.json or the proxy: a description of the music (feminine in Italian: “la musica”)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disco in cucina"
+          }
+        }
+      }
+    },
+    "LATER" : {
+      "comment" : "Stamp on the card while dragging. Short.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DOPO"
+          }
+        }
+      }
+    },
+    "LIKE" : {
+      "comment" : "Stamp on the card while dragging. Short.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MI PIACE"
+          }
+        }
+      }
+    },
+    "Late Night" : {
+      "comment" : "From moods.json or the proxy: a description of the music (feminine in Italian: “la musica”)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notte fonda"
+          }
+        }
+      }
+    },
+    "Later" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Più tardi"
+          }
+        }
+      }
+    },
+    "Licenses and Data Sources" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Licenze e fonti dei dati"
+          }
+        }
+      }
+    },
+    "Like" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mi piace"
+          }
+        }
+      }
+    },
+    "Links to other apps" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link ad altre app"
+          }
+        }
+      }
+    },
+    "Listening" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ascolto"
+          }
+        }
+      }
+    },
+    "Lock In & Reveal" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conferma e svela"
+          }
+        }
+      }
+    },
+    "Locked" : {
+      "comment" : "A clue that isn't shown yet",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Da scoprire"
+          }
+        }
+      }
+    },
+    "Loud, fast, a little rude" : {
+      "comment" : "From moods.json or the proxy: a description of the music (feminine in Italian: “la musica”)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forte, veloce, un po’ sfacciata"
+          }
+        }
+      }
+    },
+    "Made to move" : {
+      "comment" : "From moods.json or the proxy: a description of the music (feminine in Italian: “la musica”)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fatta per ballare"
+          }
+        }
+      }
+    },
+    "Massive, dark, no apologies." : {
+      "comment" : "From moods.json or the proxy: a description of the music (feminine in Italian: “la musica”)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enorme, scura, senza scuse."
+          }
+        }
+      }
+    },
+    "More" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Altro"
+          }
+        }
+      }
+    },
+    "Music data" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dati musicali"
+          }
+        }
+      }
+    },
+    "Mystery song" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brano misterioso"
+          }
+        }
+      }
+    },
+    "New" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuovo"
+          }
+        }
+      }
+    },
+    "Next clue" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prossimo indizio"
+          }
+        }
+      }
+    },
+    "Next songs in %@" : {
+      "comment" : "A time, such as 5h 12min",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prossimi brani tra %@"
+          }
+        }
+      }
+    },
+    "No clues" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun indizio"
+          }
+        }
+      }
+    },
+    "Not Now" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non ora"
+          }
+        }
+      }
+    },
+    "OK" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
+    },
+    "Oh, I know that one! I think. Two more?" : {
+      "comment" : "Hum speaks. Hum is a woman: always feminine forms (\"si è addormentata\").",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oh, questo nome lo conosco! Credo. Altri due?"
+          }
+        }
+      }
+    },
+    "Only in TestFlight." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo in TestFlight."
+          }
+        }
+      }
+    },
+    "Only in TestFlight. This build has no server yet, so it plays the songs that come with the app." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo in TestFlight. Questa versione non ha ancora un server, quindi usa i brani inclusi nell’app."
+          }
+        }
+      }
+    },
+    "Ooh. There's room for one more." : {
+      "comment" : "Hum speaks. Hum is a woman: always feminine forms (\"si è addormentata\").",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ooh. C’è posto per un altro."
+          }
+        }
+      }
+    },
+    "Open in %@" : {
+      "comment" : "A music app, such as Spotify",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri in %@"
+          }
+        }
+      }
+    },
+    "Open roads and plain words." : {
+      "comment" : "From moods.json or the proxy: a description of the music (feminine in Italian: “la musica”)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Strade aperte e parole semplici."
+          }
+        }
+      }
+    },
+    "Open song page" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri la pagina del brano"
+          }
+        }
+      }
+    },
+    "Open songs in" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri i brani in"
+          }
+        }
+      }
+    },
+    "PASS" : {
+      "comment" : "Stamp on the card while dragging. Short.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PASSO"
+          }
+        }
+      }
+    },
+    "Pass" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passo"
+          }
+        }
+      }
+    },
+    "Pause preview" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metti in pausa l’anteprima"
+          }
+        }
+      }
+    },
+    "Perfect. I'll remember those. Probably." : {
+      "comment" : "Hum speaks. Hum is a woman: always feminine forms (\"si è addormentata\").",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perfetto. Me li ricorderò. Forse."
+          }
+        }
+      }
+    },
+    "Pick a Mood" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scegli un’atmosfera"
+          }
+        }
+      }
+    },
+    "Pick a few artists you never skip. Three is enough." : {
+      "comment" : "Hum speaks. Hum is a woman: always feminine forms (\"si è addormentata\").",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scegli qualche artista che non salti mai. Ne bastano tre."
+          }
+        }
+      }
+    },
+    "Picked for your taste" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scelto per i tuoi gusti"
+          }
+        }
+      }
+    },
+    "Picking today's songs…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scelgo i brani di oggi…"
+          }
+        }
+      }
+    },
+    "Play Today's Daily Blind Again" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rigioca il Daily Blind di oggi"
+          }
+        }
+      }
+    },
+    "Play preview" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ascolta l’anteprima"
+          }
+        }
+      }
+    },
+    "Quiet, woody, by a window." : {
+      "comment" : "From moods.json or the proxy: a description of the music (feminine in Italian: “la musica”)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sommessa, legnosa, accanto a una finestra."
+          }
+        }
+      }
+    },
+    "Quiet, wry, still a bit angry." : {
+      "comment" : "From moods.json or the proxy: a description of the music (feminine in Italian: “la musica”)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sommessa, ironica, ancora un po’ arrabbiata."
+          }
+        }
+      }
+    },
+    "Remove" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rimuovi"
+          }
+        }
+      }
+    },
+    "Reset" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancella"
+          }
+        }
+      }
+    },
+    "Reset All History" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancella tutta la cronologia"
+          }
+        }
+      }
+    },
+    "Reset all history?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancellare tutta la cronologia?"
+          }
+        }
+      }
+    },
+    "Resurface Snoozed Songs" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riproponi i brani rimandati"
+          }
+        }
+      }
+    },
+    "Reveal" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Svela"
+          }
+        }
+      }
+    },
+    "Rough, sullen, turned up anyway." : {
+      "comment" : "From moods.json or the proxy: a description of the music (feminine in Italian: “la musica”)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruvida, imbronciata, ma a tutto volume."
+          }
+        }
+      }
+    },
+    "Sad songs, good company" : {
+      "comment" : "From moods.json or the proxy: a description of the music (feminine in Italian: “la musica”)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Canzoni tristi, buona compagnia"
+          }
+        }
+      }
+    },
+    "Save to Apple Music" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salva su Apple Music"
+          }
+        }
+      }
+    },
+    "Saving a playlist needs an Apple Music subscription." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per salvare una playlist serve un abbonamento ad Apple Music."
+          }
+        }
+      }
+    },
+    "Search artists" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerca artisti"
+          }
+        }
+      }
+    },
+    "Settings" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impostazioni"
+          }
+        }
+      }
+    },
+    "Share" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Condividi"
+          }
+        }
+      }
+    },
+    "Share Links" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Condividi i link"
+          }
+        }
+      }
+    },
+    "Share Result" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Condividi il risultato"
+          }
+        }
+      }
+    },
+    "Show Onboarding Again" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra di nuovo l’introduzione"
+          }
+        }
+      }
+    },
+    "Similar artists and tags" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Artisti simili e tag"
+          }
+        }
+      }
+    },
+    "Similar to %@, one of your picks" : {
+      "comment" : "An artist",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simile a %@, una delle tue scelte"
+          }
+        }
+      }
+    },
+    "Similar to %@, which you liked" : {
+      "comment" : "An artist",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simile a %@, che ti piace"
+          }
+        }
+      }
+    },
+    "Slide right for artists fewer people know." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scorri verso destra per artisti meno conosciuti."
+          }
+        }
+      }
+    },
+    "Slow, dark, nocturnal" : {
+      "comment" : "From moods.json or the proxy: a description of the music (feminine in Italian: “la musica”)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lenta, scura, notturna"
+          }
+        }
+      }
+    },
+    "Slow, shadowy, a little uneasy." : {
+      "comment" : "From moods.json or the proxy: a description of the music (feminine in Italian: “la musica”)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lenta, ombrosa, un po’ inquieta."
+          }
+        }
+      }
+    },
+    "Small artists" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Artisti poco noti"
+          }
+        }
+      }
+    },
+    "Smoky, loose, late at night." : {
+      "comment" : "From moods.json or the proxy: a description of the music (feminine in Italian: “la musica”)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fumosa, rilassata, a notte tarda."
+          }
+        }
+      }
+    },
+    "Snooze" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Più tardi"
+          }
+        }
+      }
+    },
+    "Soft steps, sea air, no hurry." : {
+      "comment" : "From moods.json or the proxy: a description of the music (feminine in Italian: “la musica”)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passi leggeri, aria di mare, nessuna fretta."
+          }
+        }
+      }
+    },
+    "Something else" : {
+      "comment" : "A music app that isn't on the list",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un’altra app"
+          }
+        }
+      }
+    },
+    "Something new" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qualcosa di nuovo"
+          }
+        }
+      }
+    },
+    "Something new in %@" : {
+      "comment" : "A genre",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qualcosa di nuovo: %@"
+          }
+        }
+      }
+    },
+    "Song %lld of %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brano %1$lld di %2$lld"
+          }
+        }
+      }
+    },
+    "Songs I found by ear." : {
+      "comment" : "Description of the playlist in Apple Music",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brani che ho scoperto a orecchio."
+          }
+        }
+      }
+    },
+    "Songs from" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brani da"
+          }
+        }
+      }
+    },
+    "Songs from: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brani da: %@"
+          }
+        }
+      }
+    },
+    "Songs you like will land here" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I brani che ti piacciono arrivano qui"
+          }
+        }
+      }
+    },
+    "Songs, covers and previews" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brani, copertine e anteprime"
+          }
+        }
+      }
+    },
+    "Start Listening" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inizia ad ascoltare"
+          }
+        }
+      }
+    },
+    "Steady, glowing, 3 in the morning." : {
+      "comment" : "From moods.json or the proxy: a description of the music (feminine in Italian: “la musica”)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Costante, luminosa, le 3 del mattino."
+          }
+        }
+      }
+    },
+    "Still a secret: under %lldk listeners" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ancora un segreto: meno di %lld mila ascoltatori"
+          }
+        }
+      }
+    },
+    "Sunlit, patient, easy on the shoulders." : {
+      "comment" : "From moods.json or the proxy: a description of the music (feminine in Italian: “la musica”)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Assolata, paziente, leggera sulle spalle."
+          }
+        }
+      }
+    },
+    "Sunny Side" : {
+      "comment" : "From moods.json or the proxy: a description of the music (feminine in Italian: “la musica”)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lato soleggiato"
+          }
+        }
+      }
+    },
+    "Swipe right on a song to keep it." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scorri un brano verso destra per tenerlo."
+          }
+        }
+      }
+    },
+    "Syne, the font of the hints wordmark" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Syne, il carattere del logo hints"
+          }
+        }
+      }
+    },
+    "Testing" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test"
+          }
+        }
+      }
+    },
+    "These songs aren't in your country's Apple Music catalog." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questi brani non sono nel catalogo Apple Music del tuo Paese."
+          }
+        }
+      }
+    },
+    "This empties your Crate and forgets every swipe and Daily Blind result. It can't be undone." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La Raccolta verrà svuotata e tutte le tue scelte e i risultati del Daily Blind saranno cancellati. Non si può annullare."
+          }
+        }
+      }
+    },
+    "Three already? Great taste. One or two more helps." : {
+      "comment" : "Hum speaks. Hum is a woman: always feminine forms (\"si è addormentata\").",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Già tre? Ottimi gusti. Uno o due in più aiutano."
+          }
+        }
+      }
+    },
+    "Tight, cheeky, all elbows." : {
+      "comment" : "From moods.json or the proxy: a description of the music (feminine in Italian: “la musica”)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serrata, sfacciata, tutta gomiti."
+          }
+        }
+      }
+    },
+    "Today's Daily Blind, the same for everyone" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il Daily Blind di oggi, uguale per tutti"
+          }
+        }
+      }
+    },
+    "Today's clue" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’indizio di oggi"
+          }
+        }
+      }
+    },
+    "Today's songs need a connection." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per i brani di oggi serve una connessione."
+          }
+        }
+      }
+    },
+    "Try Again" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riprova"
+          }
+        }
+      }
+    },
+    "Turn It Up" : {
+      "comment" : "From moods.json or the proxy: a description of the music (feminine in Italian: “la musica”)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alza il volume"
+          }
+        }
+      }
+    },
+    "Undo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annulla"
+          }
+        }
+      }
+    },
+    "Version" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versione"
+          }
+        }
+      }
+    },
+    "Warm, close, full of feeling." : {
+      "comment" : "From moods.json or the proxy: a description of the music (feminine in Italian: “la musica”)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calda, vicina, piena di sentimento."
+          }
+        }
+      }
+    },
+    "Where do you listen?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dove ascolti la musica?"
+          }
+        }
+      }
+    },
+    "Which decade?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quale decennio?"
+          }
+        }
+      }
+    },
+    "Which genre?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quale genere?"
+          }
+        }
+      }
+    },
+    "Who do you love?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chi ami ascoltare?"
+          }
+        }
+      }
+    },
+    "Why this?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perché questo?"
+          }
+        }
+      }
+    },
+    "Yes, %@" : {
+      "comment" : "A genre",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sì, %@"
+          }
+        }
+      }
+    },
+    "Yes, the %@" : {
+      "comment" : "A decade: “Sì, anni ’90”",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sì, %@"
+          }
+        }
+      }
+    },
+    "You're all caught up" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hai ascoltato tutto"
+          }
+        }
+      }
+    },
+    "You're offline" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sei offline"
+          }
+        }
+      }
+    },
+    "Your “hints” playlist is up to date." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La tua playlist “hints” è aggiornata."
+          }
+        }
+      }
+    },
+    "demo songs" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "brani demo"
+          }
+        }
+      }
+    },
+    "hints" : {
+      "comment" : "The name of the app",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "hints"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

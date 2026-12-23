@@ -86,7 +86,7 @@ private struct WelcomePage: View {
         VStack(spacing: 28) {
             ZStack(alignment: .bottom) {
                 Color.mysteryCover.ignoresSafeArea()
-                HumView(mood: .wave, size: typeSize.isAccessibilitySize ? 160 : 270, label: "Hum, waving hello").padding(.bottom, 10)
+                HumView(mood: .wave, size: typeSize.isAccessibilitySize ? 160 : 270, label: String(localized: "Hum, waving hello")).padding(.bottom, 10)
             }
             .frame(maxHeight: 460)
             VStack(spacing: 12) {
@@ -122,7 +122,7 @@ private struct ServicePickerView: View {
                     ForEach(MusicService.allCases) { option in
                         Button { service = option } label: {
                             HStack {
-                                Text(option.name)
+                                Text(option.localizedName)
                                 Spacer()
                                 if service == option { Image(systemName: "checkmark").fontWeight(.semibold).foregroundStyle(Color.accentColor) }
                             }

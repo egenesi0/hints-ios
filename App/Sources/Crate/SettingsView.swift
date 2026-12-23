@@ -13,7 +13,7 @@ struct SettingsView: View {
             Form {
                 Section("Listening") {
                     Picker("Open songs in", selection: $settings.service) {
-                        ForEach(MusicService.allCases) { Text($0.name).tag($0) }
+                        ForEach(MusicService.allCases) { Text($0.localizedName).tag($0) }
                     }
                     Toggle("Auto-play previews", isOn: $settings.autoplay)
                     Toggle("Haptics", isOn: $settings.haptics)

@@ -17,14 +17,14 @@ public struct SongCard: Identifiable, Codable, Hashable, Sendable {
     public let previewURL: URL?
     public let appleMusicURL: URL?
     public var reasons: [String]      // seed artist names that caused this card
-    public var clues: [String]        // built by ClueBuilder, 1...3 items
+    public var clues: [Clue]          // built by ClueBuilder, 1...3 items
     public var source: CardSource
 
     public init(
         id: String, title: String, artist: String, album: String? = nil, releaseYear: Int? = nil,
         tags: [String] = [], listeners: Int? = nil, country: String? = nil,
         artworkURL: URL? = nil, previewURL: URL? = nil, appleMusicURL: URL? = nil,
-        reasons: [String] = [], clues: [String] = [], source: CardSource = .similar
+        reasons: [String] = [], clues: [Clue] = [], source: CardSource = .similar
     ) {
         self.id = id
         self.title = title

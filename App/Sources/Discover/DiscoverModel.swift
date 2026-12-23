@@ -27,7 +27,7 @@ final class DiscoverModel {
     }
 
     var current: SongCard? { queue.first }
-    var sourceName: String { mood?.title ?? "For you" }
+    var sourceName: String { mood?.localizedTitle ?? String(localized: "For you") }
 
     // MARK: Cards
 

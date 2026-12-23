@@ -9,33 +9,38 @@ struct ClueTests {
 
     @Test func allThree() {
         let clues = ClueBuilder.clues(for: card(tags: ["dream pop", "indie"], year: 2014, listeners: 12_000, reasons: ["Beach House"]), likedArtists: ["beach house"])
-        #expect(clues == ["Dream pop · indie · 2010s", "Similar to Beach House, which you liked", "A hidden gem: under 50k listeners"])
+        #expect(clues == [.vibe(tags: ["dream pop", "indie"], decade: 2010), .similar(artist: "Beach House", isLiked: true), .fewerListeners(than: 50_000)])
     }
 
     @Test func missingDataSkipsClues() {
-        #expect(ClueBuilder.clues(for: card(year: 1999), likedArtists: []) == ["1990s"])
-        #expect(ClueBuilder.clues(for: card(country: "Australia"), likedArtists: []) == ["From Australia"])
-        #expect(ClueBuilder.clues(for: card(), likedArtists: []).count == 1)
+        #expect(ClueBuilder.clues(for: card(year: 1999), likedArtists: []) == [.vibe(tags: [], decade: 1990)])
+        #expect(ClueBuilder.clues(for: card(country: "Australia"), likedArtists: []) == [.country("Australia")])
+        #expect(ClueBuilder.clues(for: card(), likedArtists: []) == [.mystery])
     }
 
     @Test func picksAreNotCalledLikes() {
-        #expect(ClueBuilder.clues(for: card(reasons: ["Air"]), likedArtists: []) == ["Similar to Air, one of your picks"])
+        #expect(ClueBuilder.clues(for: card(reasons: ["Air"]), likedArtists: []) == [.similar(artist: "Air", isLiked: false)])
     }
 
     @Test func neverNamesTheArtist() {
         let clues = ClueBuilder.clues(for: card(tags: ["velvet harbor", "Velvet Harbor fans", "shoegaze"]), likedArtists: [])
-        #expect(clues == ["Shoegaze"])
-        #expect(ClueBuilder.clues(for: card(tags: ["beyonce"], year: 2003, artist: "Beyoncé"), likedArtists: []) == ["2000s"])
+        #expect(clues == [.vibe(tags: ["shoegaze"], decade: nil)])
+        #expect(ClueBuilder.clues(for: card(tags: ["beyonce"], year: 2003, artist: "Beyoncé"), likedArtists: []) == [.vibe(tags: [], decade: 2000)])
+    }
+
+    @Test func aClueWithTheTitleIsHidden() {
+        let card = SongCard(id: "1", title: "Jazz", artist: "Queen", tags: ["jazz", "rock"], reasons: ["Queen"])
+        #expect(ClueBuilder.clues(for: card, likedArtists: []) == [.mystery])
     }
 
     @Test func bigNumbers() {
-        #expect(ClueBuilder.clues(for: card(listeners: 2_400_000), likedArtists: []) == ["A fan favourite: 2M+ listeners"])
+        #expect(ClueBuilder.clues(for: card(listeners: 2_400_000), likedArtists: []) == [.millionsOfListeners(2)])
     }
 
     @Test func whyThis() {
-        #expect(ClueBuilder.why(card(reasons: ["Khruangbin", "Men I Trust"]), likedArtists: ["khruangbin", "men i trust"]) == "Because you liked Khruangbin and Men I Trust")
-        #expect(ClueBuilder.why(card(reasons: ["Air"]), likedArtists: []) == "Because you picked Air")
-        #expect(ClueBuilder.why(card(tags: ["jazz"], source: .exploration), likedArtists: []) == "Something new in jazz")
+        #expect(ClueBuilder.why(card(reasons: ["Khruangbin", "Men I Trust"]), likedArtists: ["khruangbin", "men i trust"]) == .artists(["Khruangbin", "Men I Trust"], areLiked: true))
+        #expect(ClueBuilder.why(card(reasons: ["Air"]), likedArtists: []) == .artists(["Air"], areLiked: false))
+        #expect(ClueBuilder.why(card(tags: ["jazz"], source: .exploration), likedArtists: []) == .exploration(tag: "jazz"))
     }
 }
 
@@ -64,7 +69,7 @@ struct DailyTests {
     @Test func scoreAndShare() {
         let guesses = [DailyGuess(decadeRight: true, genreRight: false), DailyGuess(decadeRight: true, genreRight: true)]
         #expect(DailyScore.total(guesses) == 3)
-        #expect(DailyScore.shareText(day: "2026-12-22", guesses: guesses, streak: 7) == "hints. Daily Blind 2026-12-22\n3/4\n📅 🟩🟩\n🎸 ⬛️🟩\n🔥 7 days")
+        #expect(DailyScore.shareText(day: "2026-12-22", guesses: guesses, streak: "7 days") == "hints. Daily Blind 2026-12-22\n3/4\n📅 🟩🟩\n🎸 ⬛️🟩\n🔥 7 days")
     }
 
     @Test func streaks() {

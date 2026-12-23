@@ -2,7 +2,7 @@ import HintsCore
 import SwiftUI
 
 struct ClueListView: View {
-    let clues: [String]
+    let clues: [Clue]
     let shown: Int
     @Environment(\.dynamicTypeSize) private var typeSize
 
@@ -22,10 +22,10 @@ struct ClueListView: View {
                 ForEach(Array(clues.enumerated()), id: \.offset) { index, clue in
                     let isShown = index < shown
                     HStack(spacing: 14) {
-                        Image(systemName: isShown ? Self.symbol(for: clue) : "lock.fill")
+                        Image(systemName: isShown ? clue.symbol : "lock.fill")
                             .foregroundStyle(isShown ? Color.accentColor : Color(.tertiaryLabel))
                             .frame(width: 22)
-                        Text(isShown ? clue : String(localized: "Locked"))
+                        Text(isShown ? clue.text : String(localized: "Locked"))
                             .foregroundStyle(isShown ? .primary : .secondary)
                             .fixedSize(horizontal: false, vertical: true)
                         Spacer(minLength: 0)
@@ -42,13 +42,5 @@ struct ClueListView: View {
             .background(Color.inset, in: .rect(cornerRadius: 16, style: .continuous))
         }
         .animation(.easeOut(duration: 0.2), value: shown)
-    }
-
-    /// Clues can be missing, so the icon comes from what the clue says, not from its place.
-    private static func symbol(for clue: String) -> String {
-        if clue.hasPrefix("Similar to") { return "person.2.fill" }
-        if clue.hasPrefix("From ") { return "globe" }
-        if clue.hasSuffix("listeners") { return "chart.bar.fill" }
-        return "sparkles"
     }
 }

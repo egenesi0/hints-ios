@@ -2,14 +2,14 @@ import SwiftUI
 
 /// "Discover." with the full stop in the accent colour, at the top of the three tabs.
 struct LargeTitleHeader<Subtitle: View>: View {
-    let title: String
+    let title: LocalizedStringKey
     @ViewBuilder var subtitle: Subtitle
 
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
             Text("\(Text(title))\(Text(".").foregroundStyle(Color.accentColor))")
                 .font(.largeTitle.bold())
-                .accessibilityLabel(title)
+                .accessibilityLabel(Text(title))
                 .accessibilityAddTraits(.isHeader)
             subtitle
                 .font(.subheadline)
@@ -23,7 +23,7 @@ struct LargeTitleHeader<Subtitle: View>: View {
 
 extension View {
     /// Names the screen for the system, without showing the name twice.
-    func hiddenInlineTitle(_ title: String) -> some View {
+    func hiddenInlineTitle(_ title: LocalizedStringKey) -> some View {
         navigationTitle(title)
             .toolbarTitleDisplayMode(.inline)
             .toolbar {

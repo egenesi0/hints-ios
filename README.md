@@ -12,6 +12,10 @@ The full specification is in [`docs/spec.md`](docs/spec.md).
 4. Push a tag such as `testflight-1`, or use Actions → **TestFlight** → Run workflow once the workflow is on `main`.
 5. Deploy the server in [`proxy/`](proxy/README.md) and save its address as the repository secret `HINTS_PROXY_URL`. Until then the app plays the 20 songs in `App/Resources/demo_cards.json`.
 
+## Languages
+
+English and Italian. The texts are in `App/Resources/Localizable.xcstrings`; `scripts/check_strings.py` checks that none is missing.
+
 ## Development
 
 No Mac needed. The Xcode project is generated with [XcodeGen](https://github.com/yonaskolb/XcodeGen) from `App/project.yml`.

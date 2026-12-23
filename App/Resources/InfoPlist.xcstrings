@@ -1,0 +1,24 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSAppleMusicUsageDescription" : {
+      "comment" : "Shown when iOS asks for access to Apple Music",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "hints finds songs in the Apple Music catalog and saves the ones you like to a playlist called “hints”."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "hints cerca i brani nel catalogo di Apple Music e salva quelli che ti piacciono in una playlist chiamata “hints”."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

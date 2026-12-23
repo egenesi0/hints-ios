@@ -13,7 +13,7 @@ struct RevealedDetails: View {
 
     private var links: ServiceLinks? { app.links(for: card) }
     private var facts: String {
-        [card.releaseYear.map(String.init), card.tags.first.map { $0.prefix(1).uppercased() + $0.dropFirst() }]
+        [card.releaseYear.map(String.init), card.tags.first?.capitalizedFirst]
             .compactMap(\.self).joined(separator: " · ")
     }
 
@@ -52,7 +52,7 @@ struct RevealedDetails: View {
             Image(systemName: "sparkle").foregroundStyle(Color.accentColor).frame(width: 22)
             VStack(alignment: .leading, spacing: 2) {
                 Text("Why this?").font(.footnote).foregroundStyle(.secondary)
-                Text(ClueBuilder.why(card, likedArtists: app.store.likedArtists.subtracting([card.artistKey])))
+                Text(ClueBuilder.why(card, likedArtists: app.store.likedArtists.subtracting([card.artistKey])).text)
                     .font(.subheadline)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -80,7 +80,7 @@ struct RevealedDetails: View {
     }
 
     private func badge(_ clues: Int) -> some View {
-        Label(clues == 0 ? "No clues" : clues == 1 ? "1 clue" : "\(clues) clues", systemImage: "checkmark")
+        Label(clues == 0 ? "No clues" : "\(clues) clues", systemImage: "checkmark")
             .font(.footnote.weight(.semibold))
             .foregroundStyle(.green)
             .padding(.horizontal, 10)

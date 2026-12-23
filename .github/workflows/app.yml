@@ -21,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        set: [pro-light, pro-dark, small, a11y-text]
+        set: [pro-light, pro-dark, small, a11y-text, italian, italian-small]
     steps:
       - uses: actions/checkout@v4
 
@@ -31,6 +31,7 @@ jobs:
         run: scripts/xcodegen.sh
 
       - name: Build for the iOS Simulator
+        id: build
         run: >
           xcodebuild -project App/Hints.xcodeproj -scheme Hints
           -configuration Debug
@@ -40,7 +41,11 @@ jobs:
           ARCHS="$(uname -m)"
           build
 
+      - name: Every text is translated
+        run: scripts/check_strings.py build
+
       - name: Screenshots
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }} # a missing translation is no reason to skip them
         timeout-minutes: 60 # less than the job's, so the log and pictures survive a timeout
         env:
           SHOT_WAIT: 8 # seconds: Intel simulators are slow

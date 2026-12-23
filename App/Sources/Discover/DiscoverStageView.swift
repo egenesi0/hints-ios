@@ -47,7 +47,7 @@ struct DiscoverStageView: View {
             Picker("Songs from", selection: Binding(get: { model.mood }, set: { model.restart(mood: $0) })) {
                 Label("For you", systemImage: "sparkles").tag(MoodDeck?.none)
                 ForEach(app.moods) { mood in
-                    Label(mood.title, systemImage: mood.iconName).tag(Optional(mood))
+                    Label(mood.localizedTitle, systemImage: mood.iconName).tag(Optional(mood))
                 }
             }
         } label: {
@@ -63,8 +63,8 @@ struct DiscoverStageView: View {
     private var subtitle: String {
         var parts = [model.sourceName]
         // Honest about the bundled songs, except in the pictures CI takes.
-        if app.isDemo, !Launch.isDemo { parts.append("demo songs") }
-        if !model.queue.isEmpty { parts.append("\(model.queue.count) left today") }
+        if app.isDemo, !Launch.isDemo { parts.append(String(localized: "demo songs")) }
+        if !model.queue.isEmpty { parts.append(String(localized: "\(model.queue.count) left today")) }
         return parts.joined(separator: " · ")
     }
 

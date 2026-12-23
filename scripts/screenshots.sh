@@ -4,7 +4,7 @@
 #
 #   scripts/screenshots.sh build/Build/Products/Debug-iphonesimulator/Hints.app screenshots [set]
 #
-# The set is pro-light, pro-dark, small or a11y-text. Without one, it takes them all.
+# The set is pro-light, pro-dark, small, a11y-text, italian or italian-small. Without one, it takes them all.
 #
 # The app reads launch arguments to open each screen with fixed data, so the
 # pictures are the same on every run. Add one line to "shots" per new screen.
@@ -149,17 +149,22 @@ shots=(
   "14-hum|-demo YES -screen hum"
 )
 
+italian=("${shots[@]/%/ -AppleLanguages (it) -AppleLocale it_IT}")
+
 wants() { [ "$set" = all ] || [ "$set" = "$1" ]; }
 
 # The main set on a 6.3" Pro, light and dark.
 if wants pro-light; then shoot "$(simulator 'iPhone \d+ Pro')" pro large light "${shots[@]}"; fi
 if wants pro-dark; then shoot "$(simulator 'iPhone \d+ Pro')" pro large dark "${shots[@]}"; fi
 # Smallest screen.
-if wants small; then
+if wants small || wants italian-small; then
   small=$(simulator 'iPhone SE.*' || true)
   [ -n "$small" ] || small=$(simulator 'iPhone \d+e')
-  shoot "$small" small large dark "${shots[@]}"
 fi
+if wants small; then shoot "$small" small large dark "${shots[@]}"; fi
+# Italian: its texts are longer.
+if wants italian; then shoot "$(simulator 'iPhone \d+ Pro')" italian large light "${italian[@]}"; fi
+if wants italian-small; then shoot "$small" italian-small large light "${italian[@]}"; fi
 # Largest accessibility text size.
 if wants a11y-text; then
   shoot "$(simulator 'iPhone \d+ Pro')" a11y-text accessibility-extra-extra-extra-large dark "${shots[@]}"

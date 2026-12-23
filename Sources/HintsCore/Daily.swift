@@ -50,7 +50,8 @@ public enum DailyScore {
     }
 
     /// Emoji grid with no spoilers.
-    public static func shareText(day: String, guesses: [DailyGuess], streak: Int) -> String {
+    /// - Parameter streak: "7 days" in the user's language. Nil leaves the line out.
+    public static func shareText(day: String, guesses: [DailyGuess], streak: String?) -> String {
         func row(_ isRight: (DailyGuess) -> Bool) -> String {
             guesses.map { isRight($0) ? "🟩" : "⬛️" }.joined()
         }
@@ -60,7 +61,7 @@ public enum DailyScore {
             "📅 " + row(\.decadeRight),
             "🎸 " + row(\.genreRight),
         ]
-        if streak > 1 { lines.append("🔥 \(streak) days") }
+        if let streak { lines.append("🔥 " + streak) }
         return lines.joined(separator: "\n")
     }
 
@@ -117,7 +118,7 @@ public enum DailyBuilder {
                 let card = SongCard(
                     id: track.id, title: track.title, artist: track.artist, album: track.album, releaseYear: year,
                     tags: song.tags, listeners: song.listeners, artworkURL: track.artworkURL,
-                    previewURL: track.previewURL, appleMusicURL: track.appleMusicURL, clues: [round.mood], source: .daily
+                    previewURL: track.previewURL, appleMusicURL: track.appleMusicURL, source: .daily
                 )
                 cards.append(DailyCard(
                     card: card, mood: round.mood, decade: year / 10 * 10, genre: round.genre,

@@ -15,8 +15,8 @@ struct MoodPicker: View {
                     HStack(spacing: 14) {
                         Image(systemName: mood.iconName).foregroundStyle(Color(hex: mood.accentHex)).frame(width: 30)
                         VStack(alignment: .leading) {
-                            Text(mood.title).foregroundStyle(.primary)
-                            Text(mood.subtitle).font(.footnote).foregroundStyle(.secondary)
+                            Text(mood.localizedTitle).foregroundStyle(.primary)
+                            Text(mood.localizedSubtitle).font(.footnote).foregroundStyle(.secondary)
                         }
                         Spacer()
                         if app.discover.mood == mood { Image(systemName: "checkmark").foregroundStyle(Color.accentColor) }

@@ -90,7 +90,7 @@ struct SongCard: Identifiable, Codable, Hashable {
     let previewURL: URL?
     let appleMusicURL: URL?
     var reasons: [String]           // seed artist names that caused this card ("Why this?")
-    var clues: [String]             // built by ClueBuilder, 1...3 items
+    var clues: [Clue]               // built by ClueBuilder, 1...3 items
     var source: CardSource
 }
 
@@ -217,7 +217,7 @@ The jitter key changes once a day, so the order feels fresh without jumping arou
 
 ## 6. Clue Builder (`Sources/HintsCore/ClueBuilder.swift`)
 
-Clues are short, built from data, and never give away the artist or title.
+Clues are short, built from data, and never give away the artist or title. `ClueBuilder` returns a `Clue` with only the facts; the app writes the words in the user's language (`App/Sources/Components/Wording.swift`, see §7.9).
 
 | Clue | Template | Data |
 |---|---|---|
@@ -433,6 +433,18 @@ Hum is the app icon come alive: the note head is her body, the hooked stem is he
 
 **Accessibility:** with Reduce Motion she holds a still pose for each mood. She is hidden from VoiceOver unless you pass a `label`, and nearby text must always carry the message without her.
 
+### 7.9 Languages
+
+English and Italian. iOS picks the language, and people can choose another one for hints in the Settings app, so the app has no language setting.
+
+* All texts are in `App/Resources/Localizable.xcstrings`, and the Apple Music permission text is in `InfoPlist.xcstrings`.
+* A text shown with `Text("…")` is translated by itself. A `String` needs `String(localized:)`. `HintsCore` returns facts, never sentences.
+* Mood names and the Daily Blind clues are data (`moods.json`, `proxy/src/daily.ts`). The app looks them up in the catalog, so a new one must be added there too. Until the app is updated, it shows in English.
+* `scripts/check_strings.py` fails CI when a text is missing, unfinished or never used.
+* Never translated: "hints", "Hum", "Daily Blind", genres, song titles and artists.
+* Italian: informal "tu", "Raccolta" for the Crate, and feminine forms for Hum.
+* To add a language: add it to the catalogs, to `LANGUAGES` in `check_strings.py`, and to the screenshot sets.
+
 ---
 
 ## 8. "Open in" Links (`Sources/HintsCore/Links.swift`)
@@ -560,6 +572,7 @@ hints-ios/
 │   │   │   ├── LargeTitleHeader.swift  # "Discover." title with tinted full stop
 │   │   │   ├── MysteryCoverView.swift  # "?" cover + player, flips to artwork
 │   │   │   ├── ClueListView.swift
+│   │   │   ├── Wording.swift           # clues, reasons and moods in words
 │   │   │   └── SwipeActionButtons.swift # glass on iOS 26, bordered fallback
 │   │   ├── Onboarding/                 # OnboardingView, ArtistPickerView, ServicePickerView
 │   │   ├── Discover/                   # DiscoverStageView, SwipeableCardView, CardContentView, MoodChipsView

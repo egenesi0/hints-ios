@@ -121,9 +121,9 @@ struct CrateView: View {
     private var filterRow: some View {
         ScrollView(.horizontal) {
             HStack(spacing: 8) {
-                chip("All", isOn: filter == nil) { filter = nil }
+                chip(String(localized: "All"), isOn: filter == nil) { filter = nil }
                 ForEach(filters, id: \.self) { tag in
-                    chip(tag.prefix(1).uppercased() + tag.dropFirst(), isOn: filter == tag) { filter = tag }
+                    chip(tag.capitalizedFirst, isOn: filter == tag) { filter = tag }
                 }
             }
         }
@@ -171,7 +171,9 @@ struct CrateView: View {
         Task {
             do {
                 let added = try await PlaylistExporter.save(songIDs: cards.map(\.id))
-                notice = added == 0 ? "Your “hints” playlist is up to date." : "Added \(added) songs to your “hints” playlist."
+                notice = added == 0
+                    ? String(localized: "Your “hints” playlist is up to date.")
+                    : String(localized: "Added \(added) songs to your “hints” playlist.")
             } catch {
                 notice = error.localizedDescription
             }

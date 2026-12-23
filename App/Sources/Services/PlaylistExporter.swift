@@ -8,9 +8,9 @@ enum PlaylistExporter {
 
         var errorDescription: String? {
             switch self {
-            case .notAllowed: "Allow hints to use Apple Music in the Settings app, then try again."
-            case .noSubscription: "Saving a playlist needs an Apple Music subscription."
-            case .nothingFound: "These songs aren't in your country's Apple Music catalog."
+            case .notAllowed: String(localized: "Allow hints to use Apple Music in the Settings app, then try again.")
+            case .noSubscription: String(localized: "Saving a playlist needs an Apple Music subscription.")
+            case .nothingFound: String(localized: "These songs aren't in your country's Apple Music catalog.")
             }
         }
     }
@@ -54,7 +54,7 @@ enum PlaylistExporter {
                 remember(song)
             }
         } else {
-            _ = try await MusicLibrary.shared.createPlaylist(name: "hints", description: "Songs I found by ear.", items: songs)
+            _ = try await MusicLibrary.shared.createPlaylist(name: "hints", description: String(localized: "Songs I found by ear."), items: songs)
             songs.forEach(remember)
         }
         return songs.count

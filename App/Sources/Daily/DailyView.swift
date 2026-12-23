@@ -50,7 +50,7 @@ struct DailyView: View {
 
     @ViewBuilder
     private func dateAndStreak(separator: Bool) -> some View {
-        Text(Date.now, format: .dateTime.weekday(.wide).day().month(.wide))
+        Text(Date.now, format: Date.FormatStyle(capitalizationContext: .beginningOfSentence).weekday(.wide).day().month(.wide))
         if app.store.streak > 0, model.phase != .done {
             if separator { Text(verbatim: "·") }
             Label("\(app.store.streak)-day streak", systemImage: "flame.fill")
@@ -124,7 +124,7 @@ struct DailyGuessView: View {
                     PreviewControls(player: app.player, look: .onPanel)
                     VStack(alignment: .leading, spacing: 3) {
                         Text("Today's clue").font(.footnote).foregroundStyle(.secondary)
-                        Text(card.mood).font(.title3.weight(.semibold))
+                        Text(card.localizedMood).font(.title3.weight(.semibold))
                     }
                     .accessibilityElement(children: .combine)
                 }
@@ -187,7 +187,7 @@ struct DecadePicker: View {
     var body: some View {
         Picker("Decade", selection: $selection) {
             ForEach(options, id: \.self) { decade in
-                Text(ClueBuilder.decade(decade)).tag(Optional(decade))
+                Text(Decade.name(decade).capitalizedFirst).tag(Optional(decade))
             }
         }
         .pickerStyle(.segmented)
@@ -208,8 +208,9 @@ struct DailyRevealedCard: View {
                     .frame(height: 160)
                 let marks = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 10)) : AnyLayout(HStackLayout(spacing: 10))
                 marks {
-                    mark("the " + ClueBuilder.decade(daily.decade), isRight: guess?.decadeRight == true)
-                    mark(daily.genre, isRight: guess?.genreRight == true)
+                    let decade = Decade.name(daily.decade)
+                    mark(decade, right: "Yes, the \(decade)", wrong: "It was the \(decade)", isRight: guess?.decadeRight == true)
+                    mark(daily.genre, right: "Yes, \(daily.genre)", wrong: "It was \(daily.genre)", isRight: guess?.genreRight == true)
                 }
                 RevealedDetails(card: daily.card)
             }
@@ -220,8 +221,8 @@ struct DailyRevealedCard: View {
         .clipShape(.rect(cornerRadius: 34, style: .continuous))
     }
 
-    private func mark(_ text: String, isRight: Bool) -> some View {
-        Label(isRight ? "Yes, \(text)" : "It was \(text)", systemImage: isRight ? "checkmark.circle.fill" : "xmark.circle.fill")
+    private func mark(_ text: String, right: LocalizedStringKey, wrong: LocalizedStringKey, isRight: Bool) -> some View {
+        Label(isRight ? right : wrong, systemImage: isRight ? "checkmark.circle.fill" : "xmark.circle.fill")
             .font(.subheadline.weight(.semibold))
             .lineLimit(1)
             .minimumScaleFactor(0.6)
