@@ -40,6 +40,8 @@ final class AppModel {
     @ObservationIgnored private(set) var daily: DailyModel!
     var tab = AppTab.discover
     var showsOnboarding: Bool
+    /// Keeps the tabs from flashing on first launch, before onboarding slides over them.
+    private(set) var hidesTabs = false
 
     let proxy = LiveProxyClient.configured
     /// True while the songs come from the app itself.
@@ -51,6 +53,7 @@ final class AppModel {
         showsOnboarding = false
         if Launch.isDemo { fillForScreenshots() }
         showsOnboarding = Launch.screen.map { [.onboarding1, .onboarding2, .onboarding3].contains($0) } ?? !settings.hasOnboarded
+        hidesTabs = showsOnboarding
         discover = DiscoverModel(app: self)
         daily = DailyModel(app: self)
         switch Launch.screen {
@@ -70,6 +73,7 @@ final class AppModel {
         settings.service = service
         settings.hasOnboarded = true
         showsOnboarding = false
+        hidesTabs = false
         discover.restart()
     }
 

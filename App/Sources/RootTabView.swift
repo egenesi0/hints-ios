@@ -6,6 +6,7 @@ struct RootTabView: View {
     var body: some View {
         @Bindable var app = app
         tabs(selection: $app.tab)
+            .overlay { if app.hidesTabs { Color.screen.ignoresSafeArea() } }
             .onChange(of: app.tab) { app.playCurrentTab() }
             .fullScreenCover(isPresented: $app.showsOnboarding) {
                 OnboardingView().environment(app)
