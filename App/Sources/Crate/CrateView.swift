@@ -12,6 +12,7 @@ struct CrateView: View {
     @State private var notice: String?
     /// The big title has scrolled away, so the bar shows the name instead.
     @State private var isTitleGone = false
+    @State private var titleHeight: CGFloat = 60
 
     private var records: [SwipeRecord] {
         app.store.crate.filter { record in filter.map { record.tags.contains($0) } ?? true }
@@ -97,7 +98,7 @@ struct CrateView: View {
         }
         .listStyle(.insetGrouped)
         .contentMargins(.top, 0, for: .scrollContent)
-        .coordinateSpace(.named("crate"))
+        .onScroll(past: titleHeight) { isTitleGone = $0 }
         .onChange(of: app.store.crate.count) {
             if let filter, !filters.contains(filter) { self.filter = nil }
         }
@@ -111,7 +112,8 @@ struct CrateView: View {
         }
         // A list header is grey unless told otherwise.
         .foregroundStyle(Color(.label))
-        .onGeometryChange(for: Bool.self) { $0.frame(in: .named("crate")).maxY < 0 } action: { isTitleGone = $0 }
+        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { titleHeight = $0 }
+        .modifier(TitleGoneBeforeiOS18(isGone: $isTitleGone))
         .padding(.leading, 4)
         .padding(.trailing, 112) // Hum's place
         .overlay(alignment: .bottomTrailing) {
@@ -183,6 +185,31 @@ struct CrateView: View {
             hasSaved = PlaylistExporter.hasExported
             canSavePlaylist = await PlaylistExporter.isAvailable()
             isSaving = false
+        }
+    }
+}
+
+private extension View {
+    /// Tells when a list has scrolled further than a distance. From iOS 18: see TitleGoneBeforeiOS18.
+    @ViewBuilder
+    func onScroll(past distance: CGFloat, action: @escaping (Bool) -> Void) -> some View {
+        if #available(iOS 18, *) {
+            onScrollGeometryChange(for: Bool.self) { $0.contentOffset.y + $0.contentInsets.top > distance } action: { _, isPast in action(isPast) }
+        } else {
+            self
+        }
+    }
+}
+
+/// iOS 17 can't read a list's scroll position, so there the title is gone once its whole header is.
+private struct TitleGoneBeforeiOS18: ViewModifier {
+    @Binding var isGone: Bool
+
+    func body(content: Content) -> some View {
+        if #available(iOS 18, *) {
+            content
+        } else {
+            content.onAppear { isGone = false }.onDisappear { isGone = true }
         }
     }
 }
