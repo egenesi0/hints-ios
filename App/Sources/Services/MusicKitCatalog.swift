@@ -44,14 +44,14 @@ struct MusicKitCatalog: CatalogResolver {
 /// Covers for the artist picker, from the iTunes Search API. An artist without one keeps the letter.
 enum ArtistCovers {
     static func covers(albums: [Int]) async throws -> [Int: URL] {
-        let found = try await fetch( ITunesSearch.coversURL(albums: albums))
+        let found = try await fetch(ITunesSearch.coversURL(albums: albums))
         return Dictionary(found.map { ($0.id, $0.coverURL) }, uniquingKeysWith: { first, _ in first })
     }
 
     static func cover(artist: String) async throws -> URL? {
         let country = Locale.current.region?.identifier ?? "US"
         let key = ArtistKey.make(artist)
-        return try await fetch( ITunesSearch.albumsURL(artist: artist, country: country))
+        return try await fetch(ITunesSearch.albumsURL(artist: artist, country: country))
             .first { ArtistKey.make($0.artist) == key }?.coverURL
     }
 
