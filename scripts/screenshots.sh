@@ -104,10 +104,10 @@ shoot() {
     for shot in "$@"; do
       local name="${shot%%|*}" args="${shot#*|}"
       local file="$out/$label-$appearance-$name.png" tries=0
-      limit 30 xcrun simctl terminate "$udid" "$bundle_id" 2>/dev/null || true
+      # Without a restart, a running app ignores the arguments and shows the previous screen.
       # shellcheck disable=SC2086
-      if ! limit 120 xcrun simctl launch "$udid" "$bundle_id" $args >/dev/null &&
-        ! limit 120 xcrun simctl launch "$udid" "$bundle_id" $args >/dev/null; then
+      if ! limit 120 xcrun simctl launch --terminate-running-process "$udid" "$bundle_id" $args >/dev/null &&
+        ! limit 120 xcrun simctl launch --terminate-running-process "$udid" "$bundle_id" $args >/dev/null; then
         log "$name: the app didn't launch"
         missing+=("$file")
         continue
