@@ -1,0 +1,36 @@
+<!doctype html><meta charset="utf-8">
+<!-- One App Store picture, 1320 x 2868. store/render.sh opens it with ?lang=en&n=1 -->
+<style>
+@font-face{font-family:Syne;src:url(../App/Resources/Fonts/Syne-ExtraBold.ttf)}
+@font-face{font-family:Body;src:local("Inter"),local("Adwaita Sans"),local("Noto Sans")}
+*{box-sizing:border-box;margin:0}
+body{width:1320px;height:2868px;overflow:hidden;position:relative;background:var(--bg);color:var(--ink);font-family:Body,sans-serif}
+h1{font:800 var(--h,120px)/1.04 Syne;letter-spacing:-.02em;padding:150px 84px 0;text-wrap:balance}
+h1 i{font-style:normal;color:var(--dot)}
+p{font-size:55px;line-height:1.32;padding:36px 84px 0;opacity:.86;text-wrap:balance}
+.screen{position:absolute;left:50%;translate:-50% 0;border-radius:120px;overflow:hidden;box-shadow:0 0 0 14px #0f1222,0 60px 120px #0f122255}
+.screen img{display:block;width:100%}
+.hum{position:absolute;overflow:hidden}
+.card{position:absolute;border-radius:100px;overflow:hidden;box-shadow:0 50px 110px #0f122233}
+.card img{position:absolute}
+</style><body><script>
+const q=new URLSearchParams(location.search),L=q.get('lang')||'en',n=+(q.get('n')||1),it=L=='it';
+const blue={bg:'#3F55B8',ink:'#fff',dot:'#CCD8FF'},pale={bg:'#DDE3F8',ink:'#0F1222',dot:'#3F55B8'},
+ sky={bg:'#8FA8FF',ink:'#0F1222',dot:'#fff'},night={bg:'#2A3050',ink:'#fff',dot:'#8FA8FF'};
+const src=f=>`source/${L}/${f}.png`;
+const screen=(f,top,w=1010)=>`<div class=screen style="top:${top}px;width:${w}px"><img src="${src(f)}"></div>`;
+// The mystery card alone, cut from the Discover screen: x 52-1154, y 572-1982 of 1206 x 2622.
+const k=1180/1102,card=top=>`<div class=card style="left:70px;top:${top}px;width:1180px;height:${1408*k}px"><img src="${src('04-discover')}" style="width:${1206*k}px;left:${-52*k}px;top:${-573*k}px"></div>`;
+const P=[
+ {c:blue,en:['Hear the<br>song first','No title. No artist. Just 30 seconds of music.'],it:['Prima ascolta','Niente titolo, niente artista. Solo 30 secondi di musica.'],
+  x:card(1230)+'<div class=hum style="width:620px;right:80px;top:594px"><img src="source/hum-listening.png" style="width:620px"></div>'},
+ {c:pale,en:['<span style="font-size:110px">Three clues,<br>one mystery','Tap the card when you need a hint.'],it:['Tre indizi,<br>un mistero','Tocca la carta se ti serve un aiuto.'],x:screen('04-discover',900)},
+ {c:sky,en:['Swipe right<br>to keep it','Left to pass, up for another day.'],it:['A destra<br>per tenerla','A sinistra passi, in su la rimandi.'],x:screen('05-drag',900)},
+ {c:night,en:['Five blind<br>songs a day','Guess the decade and the genre.'],it:['<span style="font-size:110px">Cinque brani<br>al buio','Ogni giorno, indovina il decennio e il genere.'],x:screen('09-daily',900)},
+ {c:pale,en:['Everyone gets the same five','Share your score, never the answers.'],it:['Gli stessi cinque per tutti','Condividi il punteggio, mai le risposte.'],x:screen('11-dailydone',900)},
+ {c:blue,en:['No account<br>needed','Meet Hum. She does the picking, you do the listening.'],it:['Non serve<br>un account','Ti presento Hum: lei sceglie, tu ascolti.'],x:screen('01-onboarding',900)},
+];
+const s=P[n-1],[h,p]=s[L];for(const k in s.c)document.body.style.setProperty('--'+k,s.c[k]);
+const x=s.x;
+document.body.insertAdjacentHTML('beforeend',`<h1>${h}<i>.</i></h1><p>${p}</p>${x}`);
+</script>
