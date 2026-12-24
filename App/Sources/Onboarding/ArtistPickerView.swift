@@ -8,7 +8,15 @@ struct ArtistPickerView: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var search = ""
     @State private var hum = HumReactor(resting: .idle)
-    @State private var artists: [String] = Bundle.main.json("onboarding_artists")
+    @State private var artists: [String] = ArtistPickerView.suggested.map(\.name)
+    @State private var covers: [String: URL] = [:]
+
+    private struct Suggestion: Decodable {
+        let name: String
+        let album: Int // in Apple's catalog; its cover stands for the artist
+    }
+
+    private static let suggested: [Suggestion] = Bundle.main.json("onboarding_artists")
 
     private static let limit = 5
 
@@ -36,6 +44,18 @@ struct ArtistPickerView: View {
     }
 
     var body: some View {
+        ScrollViewReader { scroll in
+            page.task {
+                guard Launch.screen == .artistsscrolled else { return }
+                // The list can't scroll until it has been laid out.
+                try? await Task.sleep(for: .seconds(1))
+                scroll.scrollTo(artists[25], anchor: .center)
+            }
+        }
+        .task { await loadCovers() }
+    }
+
+    private var page: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading)) : AnyLayout(HStackLayout(spacing: 14))
@@ -56,7 +76,7 @@ struct ArtistPickerView: View {
                     }
                     ForEach(results, id: \.self) { name in
                         let isPicked = picks.contains(name)
-                        Button { toggle(name) } label: { ArtistCircle(name: name, isPicked: isPicked) }
+                        Button { toggle(name) } label: { ArtistCircle(name: name, isPicked: isPicked, cover: covers[name]) }
                             .buttonStyle(.plain)
                             .disabled(!isPicked && picks.count >= Self.limit)
                             .accessibilityAddTraits(isPicked ? .isSelected : [])
@@ -69,6 +89,7 @@ struct ArtistPickerView: View {
             .frame(maxWidth: .infinity)
         }
         .scrollDismissesKeyboard(.interactively)
+        .hidesContentBehindStatusBar()
     }
 
     private var searchField: some View {
@@ -88,6 +109,11 @@ struct ArtistPickerView: View {
         .background(Color.panel, in: .capsule)
     }
 
+    private func loadCovers() async {
+        guard covers.isEmpty, let found = try? await ArtistCovers.covers(albums: Self.suggested.map(\.album)) else { return }
+        for artist in Self.suggested { covers[artist.name] = found[artist.album] }
+    }
+
     private func toggle(_ name: String) {
         if let index = picks.firstIndex(of: name) {
             picks.remove(at: index)
@@ -103,6 +129,7 @@ struct ArtistPickerView: View {
         artists.insert(name, at: 0)
         search = ""
         toggle(name)
+        Task { covers[name] = try? await ArtistCovers.cover(artist: name) }
     }
 }
 
@@ -110,6 +137,7 @@ private struct ArtistCircle: View {
     let name: String
     let isPicked: Bool
     var symbol: String?
+    var cover: URL?
 
     /// Dark enough for white text, and the same on every launch.
     private var color: Color {
@@ -128,6 +156,13 @@ private struct ArtistCircle: View {
                     .font(.system(size: 34, weight: .bold))
                     .foregroundStyle(.white)
                 }
+                .overlay {
+                    // The letter shows until the cover arrives, and stays when there is none.
+                    AsyncImage(url: cover, transaction: Transaction(animation: .easeOut(duration: 0.2))) { phase in
+                        if let image = phase.image { image.resizable().scaledToFill() }
+                    }
+                }
+                .clipShape(.circle)
                 .padding(5)
                 .overlay { if isPicked { Circle().strokeBorder(Color.accentColor, lineWidth: 3) } }
                 .overlay(alignment: .bottomTrailing) {

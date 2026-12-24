@@ -111,6 +111,19 @@ struct CatalogTests {
         #expect(best?.artworkURL?.absoluteString == "https://a.test/600x600bb.jpg")
         #expect(CatalogMatch.best(tracks, title: "Myth", artist: "Beach House") == nil)
     }
+
+    @Test func readsAlbumCovers() throws {
+        #expect(ITunesSearch.coversURL(albums: [1, 2])?.absoluteString == "https://itunes.apple.com/lookup?id=1,2&country=US")
+        let json = """
+        {"resultCount":3,"results":[
+         {"wrapperType":"artist","artistName":"Air"},
+         {"collectionId":7,"artistName":"Air","artworkUrl100":"https://a.test/100x100bb.jpg"},
+         {"collectionId":8,"artistName":"Air"}]}
+        """
+        let albums = try ITunesSearch.albums(from: Data(json.utf8))
+        #expect(albums.map(\.id) == [7])
+        #expect(albums.first?.coverURL.absoluteString == "https://a.test/300x300bb.jpg")
+    }
 }
 
 struct DailyBuilderTests {

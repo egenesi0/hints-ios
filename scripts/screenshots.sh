@@ -134,6 +134,7 @@ shoot() {
 shots=(
   "01-onboarding|-demo YES -screen onboarding1"
   "02-artists|-demo YES -screen onboarding2"
+  "02-artistsscrolled|-demo YES -screen artistsscrolled"
   "03-service|-demo YES -screen onboarding3"
   "04-discover|-demo YES -screen discover"
   "05-drag|-demo YES -screen drag"

@@ -38,6 +38,52 @@ public enum ITunesSearch {
     }
 }
 
+/// Album covers that stand for artists: Apple gives no artist photos without the user's permission.
+extension ITunesSearch {
+    /// All the covers in one request. They are the same everywhere, so it always asks the US store.
+    public static func coversURL(albums: [Int]) -> URL? {
+        var parts = URLComponents(string: "https://itunes.apple.com/lookup")
+        parts?.queryItems = [
+            URLQueryItem(name: "id", value: albums.map(String.init).joined(separator: ",")),
+            URLQueryItem(name: "country", value: "US"),
+        ]
+        return parts?.url
+    }
+
+    public static func albumsURL(artist: String, country: String) -> URL? {
+        var parts = URLComponents(string: "https://itunes.apple.com/search")
+        parts?.queryItems = [
+            URLQueryItem(name: "term", value: artist),
+            URLQueryItem(name: "entity", value: "album"),
+            URLQueryItem(name: "attribute", value: "artistTerm"),
+            URLQueryItem(name: "limit", value: "10"),
+            URLQueryItem(name: "country", value: country),
+        ]
+        return parts?.url
+    }
+
+    public struct Album: Sendable {
+        public let id: Int
+        public let artist: String
+        public let coverURL: URL
+    }
+
+    public static func albums(from data: Data) throws -> [Album] {
+        struct Answer: Decodable { let results: [Item] }
+        struct Item: Decodable {
+            let collectionId: Int?
+            let artistName: String?
+            let artworkUrl100: String?
+        }
+        return try JSONDecoder().decode(Answer.self, from: data).results.compactMap { item in
+            guard let id = item.collectionId, let artist = item.artistName,
+                  let cover = item.artworkUrl100.flatMap({ URL(string: $0.replacingOccurrences(of: "100x100", with: "300x300")) })
+            else { return nil }
+            return Album(id: id, artist: artist, coverURL: cover)
+        }
+    }
+}
+
 public enum CatalogMatch {
     /// The first result that really is this song. Searches also return covers and other artists.
     public static func best(_ tracks: [ResolvedTrack], title: String, artist: String) -> ResolvedTrack? {

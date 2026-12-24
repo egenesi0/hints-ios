@@ -7,11 +7,11 @@ struct OnboardingView: View {
 
     @Environment(AppModel.self) private var app
     @State private var step: Step = switch Launch.screen {
-    case .onboarding2: .artists
+    case .onboarding2, .artistsscrolled: .artists
     case .onboarding3: .service
     default: .welcome
     }
-    @State private var artists: [String] = Launch.screen == .onboarding2 ? ["Beach House", "Tame Impala", "Björk"] : []
+    @State private var artists: [String] = [.onboarding2, .artistsscrolled].contains(Launch.screen) ? ["Beach House", "Tame Impala", "Björk"] : []
     @State private var service: MusicService = .appleMusic
 
     var body: some View {
@@ -144,6 +144,7 @@ private struct ServicePickerView: View {
             .frame(maxWidth: .infinity)
         }
         .scrollBounceBehavior(.basedOnSize)
+        .hidesContentBehindStatusBar()
     }
 }
 
@@ -154,5 +155,14 @@ private struct AppleMusicPage: View {
             mood: .curious, title: "Can I use Apple Music?",
             message: "I'll find songs in its catalog and save the ones you like to a playlist called “hints”. Without it, everything else still works."
         ) { EmptyView() }
+    }
+}
+
+extension View {
+    /// Onboarding has no navigation bar, so without this the text scrolls over the clock.
+    func hidesContentBehindStatusBar() -> some View {
+        safeAreaInset(edge: .top, spacing: 0) {
+            Color.clear.frame(height: 0).background(Color.screen, ignoresSafeAreaEdges: .top)
+        }
     }
 }

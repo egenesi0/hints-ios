@@ -583,7 +583,7 @@ hints-ios/
 │       ├── Fonts/                      # Syne
 │       ├── demo_cards.json             # 20 fixture cards
 │       ├── moods.json
-│       └── onboarding_artists.json     # ~60 popular artists across genres
+│       └── onboarding_artists.json     # 60 popular artists across genres, each with the album whose cover stands for them
 ├── Sources/HintsCore/
 │   ├── CardModels.swift                # SongCard, MoodDeck, CardSource
 │   ├── Protocols.swift                 # ProxyClient, CatalogResolver

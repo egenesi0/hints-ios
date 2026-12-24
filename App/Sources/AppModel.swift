@@ -52,7 +52,7 @@ final class AppModel {
         store = HistoryStore(inMemory: Launch.isDemo)
         showsOnboarding = false
         if Launch.isDemo { fillForScreenshots() }
-        showsOnboarding = Launch.screen.map { [.onboarding1, .onboarding2, .onboarding3].contains($0) } ?? !settings.hasOnboarded
+        showsOnboarding = Launch.screen.map { [.onboarding1, .onboarding2, .artistsscrolled, .onboarding3].contains($0) } ?? !settings.hasOnboarded
         hidesTabs = showsOnboarding
         discover = DiscoverModel(app: self)
         daily = DailyModel(app: self)
