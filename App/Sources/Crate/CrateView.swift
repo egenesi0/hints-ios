@@ -164,8 +164,11 @@ struct CrateView: View {
             }
             .font(.subheadline)
             .padding(.horizontal, 18)
+            .padding(.vertical, 8)
             .frame(minHeight: 50)
-            .background(.regularMaterial, in: .rect(cornerRadius: 25, style: .continuous))
+            .glassBar(cornerRadius: 25)
+            // Like the tab bar below it, it stops growing before the title no longer fits.
+            .dynamicTypeSize(...DynamicTypeSize.accessibility1)
             .padding(.horizontal, 20)
             .padding(.bottom, 8)
             .transition(.move(edge: .bottom).combined(with: .opacity))

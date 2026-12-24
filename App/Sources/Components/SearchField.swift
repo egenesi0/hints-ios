@@ -18,6 +18,8 @@ struct SearchField: View {
                     .buttonStyle(.plain).labelStyle(.iconOnly).foregroundStyle(.secondary)
             }
         }
+        .font(.body) // a list header would make it bold
+        .fontWeight(.regular)
         .padding(.horizontal, 16)
         .frame(minHeight: 46)
         .background(Color.panel, in: .capsule)

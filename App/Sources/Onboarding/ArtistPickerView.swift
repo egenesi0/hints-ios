@@ -99,7 +99,14 @@ struct ArtistPickerView: View {
     }
 
     private func loadCovers() async {
-        guard covers.isEmpty, let found = try? await ArtistCovers.covers(albums: Self.suggested.map(\.album)) else { return }
+        var found: [Int: URL]?
+        for attempt in 0..<3 where found == nil {
+            // A weak connection often works a moment later. Cancelled when the screen closes.
+            if attempt > 0 { try? await Task.sleep(for: .seconds(2)) }
+            guard !Task.isCancelled else { return }
+            found = try? await ArtistCovers.covers(albums: Self.suggested.map(\.album))
+        }
+        guard let found else { return }
         for artist in Self.suggested { covers[artist.name] = found[artist.album] }
         for name in picks where covers[name] == nil { covers[name] = try? await ArtistCovers.cover(artist: name) }
     }

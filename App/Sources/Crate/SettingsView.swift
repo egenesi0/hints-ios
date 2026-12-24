@@ -40,6 +40,7 @@ struct SettingsView: View {
                         app.discover.restart(mood: app.discover.mood)
                     } label: {
                         LabeledContent("Resurface Snoozed Songs") { Text(app.store.snoozed.count, format: .number) }
+                            .foregroundStyle(app.store.snoozed.isEmpty ? Color(.tertiaryLabel) : Color.accentColor)
                     }
                     .disabled(app.store.snoozed.isEmpty)
                     Button("Reset All History", role: .destructive) { asksToReset = true }

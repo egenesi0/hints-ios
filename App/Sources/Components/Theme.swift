@@ -54,6 +54,17 @@ extension View {
         }
     }
 
+    /// A bar that floats above the content, like the tab bar.
+    @ViewBuilder
+    func glassBar(cornerRadius: CGFloat) -> some View {
+        if #available(iOS 26, *) {
+            glassEffect(.regular, in: .rect(cornerRadius: cornerRadius))
+        } else {
+            background(.regularMaterial, in: .rect(cornerRadius: cornerRadius, style: .continuous))
+                .shadow(color: .black.opacity(0.15), radius: 10, y: 4)
+        }
+    }
+
     /// System glass in an exact circle: `.buttonStyle(.glass)` adds its own padding around the label.
     @ViewBuilder
     func glassCircle(_ size: CGFloat) -> some View {
