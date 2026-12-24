@@ -4,7 +4,7 @@ import Foundation
 enum Launch {
     enum Screen: String {
         case discover, revealed, drag, caughtup, offline, onboarding1, onboarding2, artistsscrolled, onboarding3
-        case daily, dailyreveal, dailydone, crate, cratescrolled, settings, hum
+        case daily, dailyreveal, dailydone, crate, cratescrolled, cratesearch, settings, yourartists, hum
     }
 
     static let isDemo = UserDefaults.standard.bool(forKey: "demo")

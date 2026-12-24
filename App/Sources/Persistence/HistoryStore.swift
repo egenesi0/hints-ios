@@ -78,9 +78,16 @@ final class HistoryStore {
         save()
     }
 
-    func resurfaceSnoozed() {
-        swipes.filter { $0.direction == .up && $0.snoozedUntil != .distantFuture }.forEach(delete)
+    /// Takes back `removeFromCrate`.
+    func returnToCrate(_ record: SwipeRecord) {
+        record.direction = .right
+        record.snoozedUntil = nil
+        save()
     }
+
+    var snoozed: [SwipeRecord] { swipes.filter { $0.direction == .up && $0.snoozedUntil != .distantFuture } }
+
+    func resurfaceSnoozed() { snoozed.forEach(delete) }
 
     func setSeeds(_ names: [String]) {
         seeds.forEach(context.delete)

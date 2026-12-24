@@ -373,7 +373,8 @@ Everything else uses semantic system colours:
 * Toolbar: Export (a `Menu` with the options from the Crate section below), Settings.
 * Title `Crate.`, with Hum (`.idle`, 88 pt) on the right, standing on the filter row.
 * Subtitle: liked count, plus "saved to “hints” in Apple Music" when that export is on.
-* Then the filter row and the inset-grouped list.
+* Then the filter row, a search field once there are 10 songs, and the inset-grouped list.
+* Swiping a row or holding it offers Remove, and holding it also Open in and Share. After Remove, an Undo bar stays for 6 seconds.
 * Tapping a row opens the revealed card as a sheet (`.presentationDetents([.medium, .large])`).
 
 **Empty, loading and error states**
@@ -398,7 +399,7 @@ Everything else uses semantic system colours:
 * **Share links:** Odesli links that open in any service.
 * *(Phase 2)* **Save to YouTube Music:** see section 10.
 
-**Settings items:** preferred service, hidden-gem default, auto-play previews, haptics, "Resurface snoozed", "Reset all history" (with confirmation), licenses and data sources.
+**Settings items:** preferred service, auto-play previews, haptics, your artists (the onboarding picks), hidden-gem default, "Resurface snoozed" with the number of songs, "Reset all history" (with confirmation), help, privacy policy, licenses and data sources.
 
 **Accessibility (all screens)**
 * VoiceOver custom actions on the card: Like, Pass, Snooze, Next clue, Reveal.
@@ -577,7 +578,7 @@ hints-ios/
 │   │   ├── Onboarding/                 # OnboardingView, ArtistPickerView, ServicePickerView
 │   │   ├── Discover/                   # DiscoverStageView, SwipeableCardView, CardContentView, MoodChipsView
 │   │   ├── Daily/                      # DailyView, GuessPickerView, DailyShareCard
-│   │   └── Crate/                      # CrateView, CrateRowView, SettingsView
+│   │   └── Crate/                      # CrateView, CrateRowView, SettingsView, ArtistsSettingsView
 │   └── Resources/
 │       ├── Assets.xcassets             # AppIcon (default, dark, tinted) and the colours in 7.2
 │       ├── Fonts/                      # Syne

@@ -146,7 +146,9 @@ shots=(
   "11-dailydone|-demo YES -screen dailydone"
   "12-crate|-demo YES -screen crate"
   "12-cratescrolled|-demo YES -screen cratescrolled"
+  "12-cratesearch|-demo YES -screen cratesearch"
   "13-settings|-demo YES -screen settings"
+  "13-yourartists|-demo YES -screen yourartists"
   "14-hum|-demo YES -screen hum"
 )
 

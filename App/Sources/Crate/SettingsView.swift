@@ -6,6 +6,10 @@ struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var showsTestTools = false
     @State private var asksToReset = false
+    @State private var showsArtists = Launch.screen == .yourartists
+    @State private var gemsBefore: Double?
+
+    private static let site = URL(string: "https://egenesio.com/apps/hints-ios")!
 
     var body: some View {
         @Bindable var settings = app.settings
@@ -19,6 +23,11 @@ struct SettingsView: View {
                     Toggle("Haptics", isOn: $settings.haptics)
                 }
                 Section {
+                    NavigationLink { ArtistsSettingsView(picks: artists) } label: {
+                        LabeledContent("Your Artists") { Text(artists.formatted(.list(type: .and, width: .narrow))).lineLimit(1) }
+                    }
+                }
+                Section {
                     Slider(value: $settings.hiddenGem, in: 0...1, step: 0.25) { Text("Hidden gems") }
                 } header: {
                     Text("Hidden gems")
@@ -26,10 +35,13 @@ struct SettingsView: View {
                     Text("Slide right for artists fewer people know.")
                 }
                 Section {
-                    Button("Resurface Snoozed Songs") {
+                    Button {
                         app.store.resurfaceSnoozed()
                         app.discover.restart(mood: app.discover.mood)
+                    } label: {
+                        LabeledContent("Resurface Snoozed Songs") { Text(app.store.snoozed.count, format: .number) }
                     }
+                    .disabled(app.store.snoozed.isEmpty)
                     Button("Reset All History", role: .destructive) { asksToReset = true }
                         .confirmationDialog("Reset all history?", isPresented: $asksToReset, titleVisibility: .visible) {
                             Button("Reset", role: .destructive) { reset() }
@@ -38,6 +50,8 @@ struct SettingsView: View {
                         }
                 }
                 Section("About") {
+                    Link("Help and Support", destination: Self.site.appending(path: "support"))
+                    Link("Privacy Policy", destination: Self.site.appending(path: "privacy"))
                     NavigationLink("Licenses and Data Sources") { LicensesView() }
                     LabeledContent("Version", value: version)
                 }
@@ -48,9 +62,17 @@ struct SettingsView: View {
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
             }
+            .navigationDestination(isPresented: $showsArtists) { ArtistsSettingsView(picks: artists) }
             .task { showsTestTools = await AppModel.showsTestTools() }
         }
+        .onAppear { gemsBefore = app.settings.hiddenGem }
+        .onDisappear {
+            // New songs once, when Settings closes, not on every step of the slider.
+            if let gemsBefore, gemsBefore != app.settings.hiddenGem { app.discover.restart(mood: app.discover.mood) }
+        }
     }
+
+    private var artists: [String] { app.store.seeds.map(\.displayName) }
 
     private var testing: some View {
         @Bindable var settings = app.settings

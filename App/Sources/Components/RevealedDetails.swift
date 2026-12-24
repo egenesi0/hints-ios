@@ -37,7 +37,7 @@ struct RevealedDetails: View {
 
             HStack(spacing: 10) {
                 Button { open(app.settings.service) } label: {
-                    PrimaryLabel(title: openTitle(app.settings.service), systemImage: "arrow.up.forward.app")
+                    PrimaryLabel(title: app.settings.service.openTitle, systemImage: "arrow.up.forward.app")
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
                 }
@@ -67,7 +67,7 @@ struct RevealedDetails: View {
     private var moreMenu: some View {
         Menu {
             ForEach(MusicService.allCases.filter { $0 != app.settings.service }) { service in
-                Button(openTitle(service)) { open(service) }
+                Button(service.openTitle) { open(service) }
             }
             if let url = Links.share(card, links: links) {
                 ShareLink(item: url) { Label("Share", systemImage: "square.and.arrow.up") }
@@ -89,11 +89,11 @@ struct RevealedDetails: View {
             .fixedSize()
     }
 
-    private func openTitle(_ service: MusicService) -> LocalizedStringKey {
-        service == .other ? "Open song page" : "Open in \(service.name)"
-    }
-
     private func open(_ service: MusicService) {
         if let url = Links.url(for: service, card: card, links: links) { openURL(url) }
     }
+}
+
+extension MusicService {
+    var openTitle: LocalizedStringKey { self == .other ? "Open song page" : "Open in \(name)" }
 }

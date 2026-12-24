@@ -8,7 +8,7 @@ struct ArtistPickerView: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var search = ""
     @State private var hum = HumReactor(resting: .idle)
-    @State private var artists: [String] = ArtistPickerView.suggested.map(\.name)
+    @State private var artists: [String]
     @State private var covers: [String: URL] = [:]
 
     private struct Suggestion: Decodable {
@@ -19,6 +19,13 @@ struct ArtistPickerView: View {
     private static let suggested: [Suggestion] = Bundle.main.json("onboarding_artists")
 
     private static let limit = 5
+
+    /// The picks come first, so they are easy to find when they are changed later.
+    init(picks: Binding<[String]>) {
+        _picks = picks
+        let picked = picks.wrappedValue
+        _artists = State(initialValue: picked + Self.suggested.map(\.name).filter { !picked.contains($0) })
+    }
 
     private var results: [String] {
         let key = ArtistKey.make(search)
@@ -67,7 +74,7 @@ struct ArtistPickerView: View {
                         .background(Color.panel, in: UnevenRoundedRectangle(topLeadingRadius: 22, bottomLeadingRadius: 6, bottomTrailingRadius: 22, topTrailingRadius: 22, style: .continuous))
                 }
                 Text("Who do you love?").font(.title.bold()).accessibilityAddTraits(.isHeader)
-                searchField
+                SearchField(prompt: "Search artists", text: $search) { if let typed { add(typed) } }
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: typeSize.isAccessibilitySize ? 150 : 96), spacing: 14, alignment: .top)], spacing: 20) {
                     if let typed {
                         Button { add(typed) } label: { ArtistCircle(name: typed, isPicked: false, symbol: "plus") }
@@ -89,29 +96,12 @@ struct ArtistPickerView: View {
             .frame(maxWidth: .infinity)
         }
         .scrollDismissesKeyboard(.interactively)
-        .hidesContentBehindStatusBar()
-    }
-
-    private var searchField: some View {
-        HStack(spacing: 10) {
-            Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
-            TextField("Search artists", text: $search)
-                .autocorrectionDisabled()
-                .submitLabel(.done)
-                .onSubmit { if let typed { add(typed) } }
-            if !search.isEmpty {
-                Button("Clear", systemImage: "xmark.circle.fill") { search = "" }
-                    .labelStyle(.iconOnly).foregroundStyle(.secondary)
-            }
-        }
-        .padding(.horizontal, 16)
-        .frame(minHeight: 46)
-        .background(Color.panel, in: .capsule)
     }
 
     private func loadCovers() async {
         guard covers.isEmpty, let found = try? await ArtistCovers.covers(albums: Self.suggested.map(\.album)) else { return }
         for artist in Self.suggested { covers[artist.name] = found[artist.album] }
+        for name in picks where covers[name] == nil { covers[name] = try? await ArtistCovers.cover(artist: name) }
     }
 
     private func toggle(_ name: String) {

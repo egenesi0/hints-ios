@@ -4,8 +4,11 @@ import SwiftUI
 struct CrateView: View {
     @Environment(AppModel.self) private var app
     @State private var filter: String?
+    @State private var search = Launch.screen == .cratesearch ? "mo" : ""
     @State private var opened: SwipeRecord?
-    @State private var showsSettings = Launch.screen == .settings
+    /// The last song taken out, while it can still be put back.
+    @State private var removed: SwipeRecord?
+    @State private var showsSettings = [.settings, .yourartists].contains(Launch.screen)
     @State private var canSavePlaylist = false
     @State private var hasSaved = PlaylistExporter.hasExported
     @State private var isSaving = false
@@ -15,8 +18,14 @@ struct CrateView: View {
     @State private var titleHeight: CGFloat = 60
 
     private var records: [SwipeRecord] {
-        app.store.crate.filter { record in filter.map { record.tags.contains($0) } ?? true }
+        app.store.crate.filter { record in
+            (filter.map { record.tags.contains($0) } ?? true)
+                && SongSearch.matches(search, title: record.cachedTitle, artist: record.cachedArtist)
+        }
     }
+
+    /// A short list is quicker to read than to search.
+    private var showsSearch: Bool { app.store.crate.count >= 10 || !search.isEmpty }
 
     /// The most common tags in the Crate.
     private var filters: [String] {
@@ -39,6 +48,8 @@ struct CrateView: View {
                 }
             }
             .background(Color.screen)
+            .safeAreaInset(edge: .bottom) { undoBar }
+            .animation(.easeInOut(duration: 0.25), value: removed?.songID)
             .navigationTitle("Crate")
             .toolbarTitleDisplayMode(.inline)
             .toolbar {
@@ -52,7 +63,10 @@ struct CrateView: View {
                 }
                 ToolbarItemGroup(placement: .topBarTrailing) {
                     exportMenu
-                    Button("Settings", systemImage: "gearshape") { showsSettings = true }
+                    Button("Settings", systemImage: "gearshape") {
+                        removed = nil // Reset All History would delete it.
+                        showsSettings = true
+                    }
                 }
             }
             .sheet(item: $opened) { CrateDetail(record: $0) }
@@ -62,6 +76,12 @@ struct CrateView: View {
             } message: {
                 Text(notice ?? "")
             }
+            .task(id: removed?.songID) {
+                guard removed != nil, Launch.screen == nil else { return }
+                try? await Task.sleep(for: .seconds(6))
+                if !Task.isCancelled { removed = nil }
+            }
+            .task { if Launch.screen == .cratesearch, let first = app.store.crate.first { remove(first) } }
             .task { canSavePlaylist = await PlaylistExporter.isAvailable() }
         }
     }
@@ -83,14 +103,15 @@ struct CrateView: View {
                 ForEach(records) { record in
                     Button { opened = record } label: { CrateRowView(record: record) }
                         .foregroundStyle(.primary)
-                        .swipeActions(edge: .trailing) {
-                            Button("Remove", systemImage: "trash", role: .destructive) { app.store.removeFromCrate(record) }
-                        }
+                        .swipeActions(edge: .trailing) { removeButton(record) }
+                        .contextMenu { rowMenu(record) }
                 }
+                if records.isEmpty { Text("No songs found").foregroundStyle(.secondary) }
             } header: {
                 VStack(alignment: .leading, spacing: 14) {
                     header
                     filterRow
+                    if showsSearch { SearchField(prompt: "Search your Crate", text: $search) }
                 }
                 .textCase(nil)
                 .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 14, trailing: 0))
@@ -98,11 +119,60 @@ struct CrateView: View {
         }
         .listStyle(.insetGrouped)
         .contentMargins(.top, 0, for: .scrollContent)
+        .scrollDismissesKeyboard(.immediately)
         .onScroll(past: titleHeight) { isTitleGone = $0 }
         .onChange(of: app.store.crate.count) {
             if let filter, !filters.contains(filter) { self.filter = nil }
         }
     }
+
+    // MARK: One song
+
+    @ViewBuilder
+    private func rowMenu(_ record: SwipeRecord) -> some View {
+        let card = record.card, links = app.links(for: card)
+        if let url = Links.url(for: app.settings.service, card: card, links: links) {
+            Link(destination: url) { Label(app.settings.service.openTitle, systemImage: "arrow.up.forward.app") }
+        }
+        if let url = Links.share(card, links: links) {
+            ShareLink(item: url) { Label("Share", systemImage: "square.and.arrow.up") }
+        }
+        removeButton(record)
+    }
+
+    private func removeButton(_ record: SwipeRecord) -> some View {
+        Button("Remove", systemImage: "trash", role: .destructive) { remove(record) }
+    }
+
+    private func remove(_ record: SwipeRecord) {
+        app.store.removeFromCrate(record)
+        removed = record
+        AccessibilityNotification.Announcement(String(localized: "Removed “\(record.cachedTitle)”")).post()
+    }
+
+    @ViewBuilder
+    private var undoBar: some View {
+        if let record = removed {
+            HStack(spacing: 12) {
+                Text("Removed “\(record.cachedTitle)”").lineLimit(2)
+                Spacer(minLength: 0)
+                Button("Undo") {
+                    app.store.returnToCrate(record)
+                    removed = nil
+                }
+                .fontWeight(.semibold)
+            }
+            .font(.subheadline)
+            .padding(.horizontal, 18)
+            .frame(minHeight: 50)
+            .background(.regularMaterial, in: .rect(cornerRadius: 25, style: .continuous))
+            .padding(.horizontal, 20)
+            .padding(.bottom, 8)
+            .transition(.move(edge: .bottom).combined(with: .opacity))
+        }
+    }
+
+    // MARK: Header
 
     private var header: some View {
         LargeTitleHeader(title: "Crate") {

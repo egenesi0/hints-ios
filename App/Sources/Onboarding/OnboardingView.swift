@@ -19,7 +19,7 @@ struct OnboardingView: View {
             Group {
                 switch step {
                 case .welcome: WelcomePage()
-                case .artists: ArtistPickerView(picks: $artists)
+                case .artists: ArtistPickerView(picks: $artists).hidesContentBehindStatusBar()
                 case .service: ServicePickerView(service: $service)
                 case .appleMusic: AppleMusicPage()
                 }

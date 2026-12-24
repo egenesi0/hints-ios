@@ -895,6 +895,17 @@
         }
       }
     },
+    "Help and Support" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aiuto e assistenza"
+          }
+        }
+      }
+    },
     "Hi, I'm Hum. I'll play you a song before I tell you whose it is." : {
       "comment" : "Hum speaks. Hum is a woman: always feminine forms (\"si è addormentata\").",
       "extractionState" : "manual",
@@ -1266,6 +1277,17 @@
         }
       }
     },
+    "No songs found" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun brano trovato"
+          }
+        }
+      }
+    },
     "Not Now" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1493,6 +1515,17 @@
         }
       }
     },
+    "Privacy Policy" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informativa sulla privacy"
+          }
+        }
+      }
+    },
     "Quiet, woody, by a window." : {
       "comment" : "From moods.json or the proxy: a description of the music (feminine in Italian: “la musica”)",
       "extractionState" : "manual",
@@ -1524,6 +1557,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rimuovi"
+          }
+        }
+      }
+    },
+    "Removed “%@”" : {
+      "comment" : "A song title",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” rimosso"
           }
         }
       }
@@ -1607,6 +1652,17 @@
         }
       }
     },
+    "Save" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salva"
+          }
+        }
+      }
+    },
     "Save to Apple Music" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1636,6 +1692,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cerca artisti"
+          }
+        }
+      }
+    },
+    "Search your Crate" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerca nella Raccolta"
           }
         }
       }
@@ -2237,6 +2304,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sei offline"
+          }
+        }
+      }
+    },
+    "Your Artists" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I tuoi artisti"
           }
         }
       }
